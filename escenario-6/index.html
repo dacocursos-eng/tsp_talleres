@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Encuentro sincrónico · Escenario 6 · Mi plata en orden</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+
+:root{
+  --bg:#eef2f6;
+  --surface:#ffffff;
+  --surface-2:#f4f7fa;
+  --ink:#24303d;
+  --muted:#5b6878;
+  --line:#c9d7e4;
+  --accent:#236fa1;
+  --accent-ink:#ffffff;
+  --accent-soft:#e3eef7;
+  --slate:#475577;
+  --ok:#24804f;
+  --ok-soft:#e5f3ea;
+  --warn:#a3501c;
+  --warn-soft:#f8ece3;
+  --font-display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --step--1:0.9rem;
+  --step-0:1.06rem;
+  --step-1:1.25rem;
+  --step-2:1.6rem;
+  --step-3:2.15rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121a23; --surface:#1a2430; --surface-2:#212d3b; --ink:#e3e9f0; --muted:#a3b0bf;
+    --line:#33475c; --accent:#6aaee0; --accent-ink:#0c1620; --accent-soft:#1d3347; --slate:#b4c0d9;
+    --ok:#6cc595; --ok-soft:#173326; --warn:#e6a073; --warn-soft:#3a2518; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121a23; --surface:#1a2430; --surface-2:#212d3b; --ink:#e3e9f0; --muted:#a3b0bf;
+  --line:#33475c; --accent:#6aaee0; --accent-ink:#0c1620; --accent-soft:#1d3347; --slate:#b4c0d9;
+  --ok:#6cc595; --ok-soft:#173326; --warn:#e6a073; --warn-soft:#3a2518; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:var(--step-0); line-height:1.65;
+  display:flex; flex-direction:column;
+}
+.top{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg);
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:12px 8px;
+}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+.top-inner{max-width:62rem; margin:0 auto; display:flex; flex-direction:column; gap:8px}
+.top-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap}
+.course{font-size:var(--step--1); color:var(--muted); letter-spacing:.06em; text-transform:uppercase; font-weight:600}
+.section-name{font-size:var(--step--1); color:var(--accent); font-weight:700}
+.bar{height:6px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar span{display:block; height:100%; width:0; background:var(--accent); transition:width .3s ease}
+main{
+  flex:1; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:8px 24px;
+}
+.slide{
+  max-width:62rem; margin:0 auto; background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  padding:clamp(22px,4vw,44px); display:flex; flex-direction:column; gap:16px;
+}
+.slide[hidden]{display:none!important}
+.eyebrow{font-size:var(--step--1); letter-spacing:.08em; text-transform:uppercase; color:var(--slate); font-weight:700; margin:0}
+h1,h2,h3{font-family:var(--font-display); color:var(--ink); text-wrap:balance; margin:0; line-height:1.2}
+h1{font-size:var(--step-3); color:var(--accent)}
+h2{font-size:var(--step-2)}
+h3{font-size:var(--step-1); color:var(--slate)}
+p{margin:0; max-width:68ch}
+.lead{font-size:var(--step-1); color:var(--muted); max-width:52ch}
+ul{margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:8px; max-width:68ch}
+strong{color:var(--ink)}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:16px}
+.cols > *{min-width:0}
+.panel{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:16px 18px; display:flex; flex-direction:column; gap:8px}
+.cols.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){ .cols.four{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .cols.four{grid-template-columns:1fr} }
+.iana{display:grid; grid-template-columns:minmax(0,14rem) 1fr; gap:22px; align-items:center}
+.iana img{width:100%; border-radius:14px; border:1px solid var(--line); display:block}
+.iana-text{display:flex; flex-direction:column; gap:12px; min-width:0}
+@media (max-width:620px){ .iana{grid-template-columns:1fr} .iana img{max-width:14rem} }
+.panel h3{font-size:var(--step-0); font-family:var(--font-body); font-weight:700; color:var(--accent)}
+.formula{
+  font-family:var(--font-display); font-size:var(--step-1); background:var(--accent-soft); border-left:4px solid var(--accent);
+  padding:14px 18px; border-radius:6px; max-width:52ch;
+}
+.formula em{color:var(--accent); font-style:normal; font-weight:700}
+.compare{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:14px}
+.compare > div{border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; min-width:0}
+.yes{background:var(--ok-soft); border:1px solid var(--ok)}
+.no{background:var(--warn-soft); border:1px solid var(--warn)}
+.tag{font-size:var(--step--1); font-weight:700; letter-spacing:.04em; text-transform:uppercase}
+.yes .tag{color:var(--ok)} .no .tag{color:var(--warn)}
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:8px}
+table{border-collapse:collapse; width:100%; min-width:34rem; font-size:var(--step--1)}
+th{background:var(--slate); color:var(--surface); text-align:left; padding:8px 12px; font-weight:600}
+td{padding:9px 12px; border-top:1px solid var(--line); vertical-align:top}
+.story{border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.story div{display:grid; grid-template-columns:9.5rem 1fr; border-top:1px solid var(--line)}
+.story div:first-child{border-top:0}
+.story b{background:var(--surface-2); color:var(--slate); padding:9px 12px; font-size:var(--step--1)}
+.story span{padding:9px 12px; font-size:var(--step--1); min-width:0}
+@media (max-width:520px){ .story div{grid-template-columns:1fr} }
+.flow{display:flex; flex-direction:row; flex-wrap:wrap; gap:10px; align-items:stretch; list-style:none; padding:0; max-width:none}
+.flow li{flex:1 1 7rem; border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--surface-2); display:flex; flex-direction:column; gap:4px; position:relative}
+.flow li:not(:last-child)::after{content:"\2192"; position:absolute; right:-10px; top:50%; transform:translate(50%,-50%); color:var(--muted); font-weight:700; z-index:1}
+@media (max-width:640px){ .flow{flex-direction:column} .flow li{flex:none} .flow li:not(:last-child)::after{content:"\2193"; right:50%; top:auto; bottom:-10px; transform:translate(50%,50%)} }
+.flow li.here{border-color:var(--accent); background:var(--accent-soft)}
+.flow li small{color:var(--muted); line-height:1.4}
+.flow li b{font-family:var(--font-display); font-size:var(--step-0)}
+.flow .chip{align-self:flex-start; font-size:.75rem; font-weight:700; color:var(--accent-ink); background:var(--accent); padding:1px 8px; border-radius:99px; letter-spacing:.03em}
+.diagram{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:16px; overflow-x:auto}
+.diagram svg{display:block; min-width:30rem; width:100%; max-width:40rem; height:auto; margin:0 auto}
+.legend{display:flex; flex-wrap:wrap; gap:8px 20px; font-size:var(--step--1); color:var(--muted)}
+.people{display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:16px}
+.person{border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; gap:14px; align-items:flex-start; background:var(--surface-2)}
+.person > div{min-width:0; display:flex; flex-direction:column; gap:4px}
+.avatar{flex:none; width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font-family:var(--font-display); font-weight:700; font-size:1.2rem; background:var(--accent); color:var(--accent-ink)}
+.avatar.alt{background:var(--slate); color:var(--surface)}
+.note{background:var(--accent-soft); border-radius:10px; padding:14px 18px; max-width:68ch}
+.player{border:1px solid var(--accent); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; background:var(--accent-soft)}
+.player h3{font-family:var(--font-body); font-size:var(--step-0); color:var(--accent)}
+.player audio{width:100%}
+.player .missing{font-size:var(--step--1); color:var(--muted)}
+.scenes{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; max-width:none}
+.scenes li{border:1px solid var(--line); border-radius:99px; padding:4px 12px; font-size:var(--step--1); background:var(--surface)}
+.checks{list-style:none; padding:0}
+.checks li{display:flex; gap:10px}
+.checks li::before{content:""; flex:none; width:1.05em; height:1.05em; margin-top:.3em; border:2px solid var(--accent); border-radius:4px}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.template{border:1px solid var(--line); border-radius:10px; background:#ffffff; color:#24303d; padding:18px 20px; max-height:24rem; overflow:auto; font-size:var(--step--1)}
+.template p{margin:0 0 8px}
+.template table{min-width:0; font-size:inherit}
+.template th{color:#24303d}
+.tracks{gap:6px}
+.track{display:grid; grid-template-columns:minmax(0,15rem) 1fr; gap:4px 14px; align-items:center; padding:6px 0; border-top:1px solid var(--line)}
+.track:first-child{border-top:0}
+.track span{font-weight:600; font-size:var(--step--1); color:var(--ink)}
+.track audio{width:100%; min-width:0}
+.track .missing{grid-column:2}
+@media (max-width:560px){ .track{grid-template-columns:1fr} .track .missing{grid-column:1} }
+.actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.status{font-size:var(--step--1); color:var(--ok)}
+.sign{display:flex; align-items:center; gap:12px; margin-top:6px}
+.sign .avatar{width:44px; height:44px; font-size:1rem}
+.sign small{display:block; color:var(--muted)}
+.sign b{color:var(--slate)}
+nav.controls{
+  position:sticky; bottom:0; z-index:5; background:var(--bg); border-top:1px solid var(--line);
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));
+}
+.controls-inner{max-width:62rem; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px}
+button{
+  font:inherit; font-weight:700; border-radius:10px; padding:10px 18px; cursor:pointer; border:2px solid var(--accent);
+  background:var(--surface); color:var(--accent);
+}
+a.button{display:inline-block; text-decoration:none; font-weight:700; border-radius:10px; padding:10px 18px; border:2px solid var(--accent)}
+a.button.primary, button.primary{background:var(--accent); color:var(--accent-ink)}
+button:disabled{opacity:.4; cursor:default}
+.dots{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; flex:1; min-width:0}
+.dots button{width:12px; height:12px; padding:0; border-radius:50%; border:2px solid var(--line); background:var(--surface)}
+.dots button.on{background:var(--accent); border-color:var(--accent)}
+.dots button.done{border-color:var(--accent)}
+@media (max-width:560px){ .dots{display:none} button{padding:10px 14px} }
+@media (prefers-reduced-motion:reduce){ .bar span{transition:none} }
+</style>
+<style>
+.turn{border:1px solid var(--accent); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; background:var(--accent-soft)}
+.turn h3{font-family:var(--font-body); font-size:var(--step-0); color:var(--accent)}
+.turn ol{margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:8px; max-width:68ch}
+.challenge{border:1px solid var(--warn); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; background:var(--warn-soft)}
+.challenge h3{font-family:var(--font-body); font-size:var(--step-0); color:var(--warn)}
+.quote{font-family:var(--font-display); font-size:var(--step-1); border-left:4px solid var(--slate); padding:6px 18px; max-width:52ch}
+td.num, th.num{text-align:right; white-space:nowrap}
+td.blank{background:var(--warn-soft); color:var(--warn); font-weight:700; text-align:center}
+tr.total td{font-weight:700; background:var(--surface-2)}
+.stat{display:flex; flex-direction:column; gap:2px}
+.stat b{font-family:var(--font-display); font-size:var(--step-2); color:var(--accent); line-height:1.1}
+.stat small{color:var(--muted)}
+.people.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:620px){ .people.two{grid-template-columns:1fr} }
+.template th{background:#e3eef7; color:#24303d}
+.template td{border-top:1px solid #c9d7e4}
+input.cell{font:inherit; font-size:16px; width:5.5rem; min-height:40px; padding:6px 8px; text-align:right; border:2px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink)}
+input.cell:focus-visible{outline:3px solid var(--accent); outline-offset:1px}
+input.cell.wrong{border-color:#c62828; background:#fdecea; color:#8e1b1b}
+.check-msg{border:1px solid #c62828; background:#fdecea; color:#8e1b1b; border-radius:8px; padding:10px 14px; font-weight:600}
+</style>
+</head><body>
+<header class="top">
+  <div class="top-inner">
+    <div class="top-row">
+      <span class="course">Desarrollo de Software en Equipo · Encuentro sincrónico</span>
+      <span class="section-name" id="sectionName">Bienvenida</span>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  </div>
+</header>
+
+<main id="slides">
+
+  <!-- Bienvenida -->
+  <section class="slide" data-id="bienvenida" data-section="Bienvenida">
+    <p class="eyebrow">Escenario 6 · Implementación de proyectos y análisis de resultados</p>
+    <h1>Mi plata en orden</h1>
+    <p class="lead">El seguimiento de un proyecto TSP con el valor planeado y el valor ganado.</p>
+    <p>Apreciados estudiantes:</p>
+    <p>En este encuentro van a practicar una tarea central del seguimiento de un proyecto TSP: leer los datos de avance de un equipo y convertirlos en un informe de estado con el que el equipo y sus interesados toman decisiones. Para eso les preparé el caso de un equipo que desarrolla una plataforma de finanzas personales.</p>
+    <p>A medida que avancemos les presento la información del caso, repasamos el concepto que necesitan y luego ustedes calculan, interpretan o redactan. Al final, cada grupo construye el informe de estado de la semana 3 y lo compartimos.</p>
+    <div class="note">Para el encuentro van a necesitar una calculadora o una hoja de cálculo y un documento compartido con su grupo.</div>
+  </section>
+
+  <!-- El caso -->
+  <section class="slide" data-id="caso" data-section="El caso">
+    <p class="eyebrow">El caso</p>
+    <h2>Una plataforma para poner la plata en orden</h2>
+    <p>Catalina es asesora en finanzas personales y decidió crear su propia plataforma para que sus clientes registren sus cuentas, sus movimientos y su presupuesto. Para construirla contrató a un equipo de cuatro personas que trabaja con TSP.</p>
+    <div class="people two">
+      <div class="person">
+        <span class="avatar">C</span>
+        <div><h3>Catalina</h3><p>Asesora en finanzas personales y cliente del proyecto. Recibe los informes del equipo y toma las decisiones sobre la plataforma.</p></div>
+      </div>
+      <div class="person">
+        <span class="avatar alt">L</span>
+        <div><h3>Laura</h3><p>Líder de equipo. Representa al equipo ante Catalina y le presenta los informes de avance.</p></div>
+      </div>
+      <div class="person">
+        <span class="avatar alt">A</span>
+        <div><h3>Andrés</h3><p>Gerente de planificación. Recopila los datos del equipo y presenta el reporte de estado del proyecto en cada reunión semanal.</p></div>
+      </div>
+      <div class="person">
+        <span class="avatar alt">S</span>
+        <div><h3>Sofía y Mateo</h3><p>Gerente de calidad y gerente de implementación. Desarrollan, inspeccionan y prueban el código junto con Laura y Andrés.</p></div>
+      </div>
+    </div>
+    <p>En el lanzamiento, el equipo planeó el primer ciclo: el módulo de cuentas, movimientos y presupuesto, con 160 horas de trabajo repartidas en cuatro semanas. Hoy es el cierre de la semana 3. Ustedes van a acompañar a Andrés a preparar el reporte de estado del proyecto y a Laura a redactar el informe para Catalina.</p>
+  </section>
+
+  <!-- El plan -->
+  <section class="slide" data-id="plan" data-section="El plan">
+    <p class="eyebrow">El plan</p>
+    <h2>El plan del primer ciclo</h2>
+    <p>En el lanzamiento, el equipo estimó las horas que requiere cada tarea y la semana en la que debe terminarla.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Tarea</th><th class="num">Horas planeadas</th><th class="num">Semana en que termina</th></tr>
+        <tr><td>Requisitos de cuentas y movimientos</td><td class="num">16</td><td class="num">1</td></tr>
+        <tr><td>Diseño de la base de datos</td><td class="num">12</td><td class="num">1</td></tr>
+        <tr><td>Diseño de las pantallas</td><td class="num">12</td><td class="num">1</td></tr>
+        <tr><td>Revisión del diseño</td><td class="num">8</td><td class="num">2</td></tr>
+        <tr><td>Registro de movimientos</td><td class="num">24</td><td class="num">2</td></tr>
+        <tr><td>Etiquetas y categorías</td><td class="num">20</td><td class="num">2</td></tr>
+        <tr><td>Presupuesto mensual</td><td class="num">28</td><td class="num">3</td></tr>
+        <tr><td>Inspección de código</td><td class="num">12</td><td class="num">3</td></tr>
+        <tr><td>Pruebas</td><td class="num">16</td><td class="num">4</td></tr>
+        <tr><td>Integración</td><td class="num">12</td><td class="num">4</td></tr>
+        <tr class="total"><td>Total</td><td class="num">160</td><td></td></tr>
+      </table>
+    </div>
+    <p>Con esa agenda, las horas planeadas por semana quedaron así:</p>
+    <div class="cols four">
+      <div class="panel stat"><small>Semana 1</small><b>40 h</b></div>
+      <div class="panel stat"><small>Semana 2</small><b>52 h</b></div>
+      <div class="panel stat"><small>Semana 3</small><b>40 h</b></div>
+      <div class="panel stat"><small>Semana 4</small><b>28 h</b></div>
+    </div>
+  </section>
+
+  <!-- Activación -->
+  <section class="slide" data-id="reunion" data-section="La reunión de la semana 3">
+    <p class="eyebrow">La reunión de la semana 3</p>
+    <h2>¿Cómo va el equipo?</h2>
+    <p>Andrés abre la reunión semanal con un dato:</p>
+    <p class="quote">"Hasta hoy planeamos 132 horas de trabajo y trabajamos 127."</p>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>Con ese dato, ¿el proyecto va bien? Discútanlo con su equipo y acuerden una respuesta con su razón. Al final del encuentro volvemos a ella.</p>
+    </div>
+  </section>
+
+  <!-- Valor planeado -->
+  <section class="slide" data-id="valor-planeado" data-section="Recordatorio">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>El valor planeado</h2>
+    <p>El PV (<i>planned value</i>, <i>valor planeado</i>) mide el progreso con una escala común para todas las tareas. A cada tarea se le asigna un valor según el porcentaje del esfuerzo total del plan que requiere.</p>
+    <p class="formula"><em>Valor de la tarea</em> = horas planeadas de la tarea ÷ horas totales del plan × 100</p>
+    <p>Por ejemplo, los requisitos requieren 16 de las 160 horas del plan: 16 ÷ 160 × 100 = 10. Ese valor se mantiene constante, independiente de cuánto tarde el equipo en terminar la tarea.</p>
+    <div class="cols">
+      <div class="panel"><h3>Valor planeado semanal</h3><p>Suma los valores de las tareas que el plan programó para terminar en esa semana.</p></div>
+      <div class="panel"><h3>Valor planeado acumulado</h3><p>Suma el valor planeado de esa semana y el de todas las anteriores. En la última semana del plan llega a 100.</p></div>
+    </div>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>Completen el valor de cada tarea y el PV (<i>planned value</i>, <i>valor planeado</i>) de cada semana.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Tarea</th><th class="num">Horas</th><th class="num">Semana</th><th class="num">Valor</th></tr>
+          <tr><td>Requisitos de cuentas y movimientos</td><td class="num">16</td><td class="num">1</td><td class="num">10</td></tr>
+          <tr><td>Diseño de la base de datos</td><td class="num">12</td><td class="num">1</td><td class="num">7,5</td></tr>
+          <tr><td>Diseño de las pantallas</td><td class="num">12</td><td class="num">1</td><td class="num">7,5</td></tr>
+          <tr><td>Revisión del diseño</td><td class="num">8</td><td class="num">2</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="5" aria-label="Valor de Revisión del diseño"></td></tr>
+          <tr><td>Registro de movimientos</td><td class="num">24</td><td class="num">2</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="15" aria-label="Valor de Registro de movimientos"></td></tr>
+          <tr><td>Etiquetas y categorías</td><td class="num">20</td><td class="num">2</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="12.5" aria-label="Valor de Etiquetas y categorías"></td></tr>
+          <tr><td>Presupuesto mensual</td><td class="num">28</td><td class="num">3</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="17.5" aria-label="Valor de Presupuesto mensual"></td></tr>
+          <tr><td>Inspección de código</td><td class="num">12</td><td class="num">3</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="7.5" aria-label="Valor de Inspección de código"></td></tr>
+          <tr><td>Pruebas</td><td class="num">16</td><td class="num">4</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="10" aria-label="Valor de Pruebas"></td></tr>
+          <tr><td>Integración</td><td class="num">12</td><td class="num">4</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="7.5" aria-label="Valor de Integración"></td></tr>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Semana</th><th class="num">Valor planeado semanal</th><th class="num">Valor planeado acumulado</th></tr>
+          <tr><td>1</td><td class="num">25</td><td class="num">25</td></tr>
+          <tr><td>2</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="32.5" aria-label="Valor planeado semanal de la semana 2"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="57.5" aria-label="Valor planeado acumulado de la semana 2"></td></tr>
+          <tr><td>3</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="25" aria-label="Valor planeado semanal de la semana 3"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="82.5" aria-label="Valor planeado acumulado de la semana 3"></td></tr>
+          <tr><td>4</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="17.5" aria-label="Valor planeado semanal de la semana 4"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="100" aria-label="Valor planeado acumulado de la semana 4"></td></tr>
+        </table>
+      </div>
+      <p class="check-msg" role="alert" hidden>Revisen los valores marcados en rojo. Recuerden cómo se calcula el valor planeado de una tarea y cómo se suma por semana.</p>
+    </div>
+  </section>
+
+  <!-- Valor ganado -->
+  <section class="slide" data-id="valor-ganado" data-section="Recordatorio">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>El valor ganado</h2>
+    <p>El EV (<i>earned value</i>, <i>valor ganado</i>) se determina con las tareas terminadas. Cuando una tarea termina, el valor ganado aumenta en el valor que se le asignó en el plan, independiente de las horas que tomó. Una tarea en curso suma su valor en la semana en que termina.</p>
+    <p>Así se calculó el valor ganado de las dos primeras semanas:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Semana</th><th>Tareas terminadas (horas reales de la tarea)</th><th class="num">Horas reales de la semana</th><th class="num">Valor ganado semanal</th><th class="num">Valor ganado acumulado</th></tr>
+        <tr><td>1</td><td>Requisitos (18 h) y diseño de la base de datos (10 h). El diseño de las pantallas quedó en curso, con 6 h.</td><td class="num">34</td><td class="num">10 + 7,5 = 17,5</td><td class="num">17,5</td></tr>
+        <tr><td>2</td><td>Diseño de las pantallas (15 h en total), revisión del diseño (6 h) y registro de movimientos (30 h).</td><td class="num">45</td><td class="num">7,5 + 5 + 15 = 27,5</td><td class="num">45</td></tr>
+      </table>
+    </div>
+    <div class="note">El registro de movimientos tomó 30 horas en lugar de las 24 planeadas y aporta 15 al valor ganado, el mismo valor que tenía en el plan. El diseño de las pantallas suma su valor en la semana 2, cuando terminó.</div>
+  </section>
+
+  <!-- Semana 3 -->
+  <section class="slide" data-id="semana-3" data-section="La semana 3">
+    <p class="eyebrow">La semana 3</p>
+    <h2>Los datos que recopiló Andrés</h2>
+    <p>Para el reporte de estado del proyecto, Andrés reunió los datos de la semana 3:</p>
+    <ul>
+      <li>El equipo terminó las etiquetas y categorías, con 18 horas, y el presupuesto mensual, con 26 horas.</li>
+      <li>Sofía comenzó la inspección de código y lleva 4 de las 12 horas planeadas.</li>
+      <li>En total, el equipo trabajó 48 horas en la semana.</li>
+    </ul>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>Completen la fila de la semana 3 en la tabla de seguimiento.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Semana</th><th class="num">Horas planeadas</th><th class="num">Horas reales</th><th class="num">Valor planeado semanal</th><th class="num">Valor ganado semanal</th><th class="num">Valor planeado acumulado</th><th class="num">Valor ganado acumulado</th></tr>
+          <tr><td>1</td><td class="num">40</td><td class="num">34</td><td class="num">25</td><td class="num">17,5</td><td class="num">25</td><td class="num">17,5</td></tr>
+          <tr><td>2</td><td class="num">52</td><td class="num">45</td><td class="num">32,5</td><td class="num">27,5</td><td class="num">57,5</td><td class="num">45</td></tr>
+          <tr><td>3</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="40" aria-label="Horas planeadas de la semana 3"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="48" aria-label="Horas reales de la semana 3"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="25" aria-label="Valor planeado semanal de la semana 3"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="30" aria-label="Valor ganado semanal de la semana 3"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="82.5" aria-label="Valor planeado acumulado de la semana 3"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-answer="75" aria-label="Valor ganado acumulado de la semana 3"></td></tr>
+        </table>
+      </div>
+      <p class="check-msg" role="alert" hidden>Revisen los valores marcados en rojo. Recuerden cómo se calculan el valor planeado y el valor ganado, en la semana y acumulados.</p>
+    </div>
+  </section>
+
+  <!-- Interpretar -->
+  <section class="slide" data-id="interpretar" data-section="Recordatorio">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>Cómo leer el valor ganado frente al valor planeado</h2>
+    <p>El progreso del equipo se determina por la relación entre el EV (<i>earned value</i>, <i>valor ganado</i>) y el PV (<i>planned value</i>, <i>valor planeado</i>). Se analizan dos marcos: la semana y la fase completa hasta la fecha.</p>
+    <div class="cols">
+      <div class="panel"><h3>La fase hasta la fecha</h3><p>Se compara el valor ganado acumulado con el valor planeado acumulado. Si el valor ganado es menor, el equipo está atrasado; si es mayor, está adelantado; si es cercano, está cumpliendo el plan.</p></div>
+      <div class="panel"><h3>La semana</h3><p>Se compara el valor ganado semanal con el valor planeado semanal para medir el rendimiento de esa semana en particular.</p></div>
+      <div class="panel"><h3>La tendencia</h3><p>Cuando el valor ganado semanal y el acumulado están por debajo de sus valores planeados, el equipo está atrasado y el atraso sigue creciendo. Cuando el valor ganado semanal se acerca más a su valor planeado que el acumulado, el equipo está mejorando su desempeño.</p></div>
+    </div>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>Respondan en grupo, con los datos de su tabla de seguimiento:</p>
+      <ol>
+        <li>¿Cómo está el equipo en la fase hasta la fecha y cómo le fue en la semana 3?</li>
+        <li>¿El equipo está mejorando su desempeño? ¿Qué dato lo muestra?</li>
+        <li>Las horas trabajadas son cercanas a las planeadas. ¿De dónde sale la diferencia en el valor? Revisen las horas reales de cada tarea terminada.</li>
+        <li>La inspección necesita 8 horas más, y faltan las pruebas y la integración. ¿Cuántas horas requiere la semana 4 frente a las 28 planeadas?</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Informe -->
+  <section class="slide" data-id="informe" data-section="El informe">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>El informe para Catalina</h2>
+    <p>TSP recomienda preparar reportes específicos para cada grupo de interesados. En los reportes para la gerencia o el cliente, toda mala noticia va al comienzo, de forma resumida, con la indicación de que más adelante se amplía. Un reporte oportuno le permite a quien decide tomar acciones para mitigar el impacto sobre el proyecto.</p>
+    <p>Estas son algunas acciones que la lectura propone cuando el plan y la realidad se separan:</p>
+    <div class="cols">
+      <div class="panel"><h3>Planeación dinámica</h3><p>Redistribuir horas y tareas, e insertar en el plan las tareas que aparecen, respetando las fechas de entrega cuando es posible.</p></div>
+      <div class="panel"><h3>Balanceo de la carga</h3><p>Pasar trabajo de quien está atrasado a quien tiene tiempo disponible, sin sobrecargar a nadie.</p></div>
+      <div class="panel"><h3>Replanificación</h3><p>Actualizar el plan del equipo y los planes individuales, e informar a la gerencia si el nuevo plan difiere mucho del original.</p></div>
+    </div>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>Copien este formato en su documento compartido y construyan el informe de estado de la semana 3.</p>
+      <div class="template" id="plantilla">
+        <p><b>Informe de estado · Mi plata en orden · Semana 3</b></p>
+        <p><b>Integrantes del grupo:</b></p>
+        <p><b>Tabla de seguimiento</b></p>
+        <table>
+          <tr><th>Semana</th><th>Horas planeadas</th><th>Horas reales</th><th>Valor planeado semanal</th><th>Valor ganado semanal</th><th>Valor planeado acumulado</th><th>Valor ganado acumulado</th></tr>
+          <tr><td>1</td><td>40</td><td>34</td><td>25</td><td>17,5</td><td>25</td><td>17,5</td></tr>
+          <tr><td>2</td><td>52</td><td>45</td><td>32,5</td><td>27,5</td><td>57,5</td><td>45</td></tr>
+          <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </table>
+        <p><b>Estado del proyecto:</b> cómo está el equipo en la fase hasta la fecha y en la semana 3, con los valores que lo sustentan.</p>
+        <p><b>Causas:</b> qué explica la diferencia entre el valor planeado y el valor ganado, según las horas reales de las tareas.</p>
+        <p><b>Proyección de la semana 4 y acciones:</b> horas que requiere el trabajo pendiente frente a las planeadas, y las acciones que proponen.</p>
+        <p><b>Mensaje para Catalina:</b> máximo cinco líneas que comienzan con la noticia principal.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="copyTemplate">Copiar el formato</button>
+        <span class="status" id="copyStatus" role="status"></span>
+      </div>
+    </div>
+    <div class="challenge">
+      <h3>Reto adicional</h3>
+      <p>Durante la inspección, Sofía encontró defectos en el presupuesto mensual y el equipo agregó la tarea "Corrección de defectos del presupuesto", con 8 horas. ¿Cómo la incorporan al plan y qué cambia en su proyección de la semana 4?</p>
+    </div>
+  </section>
+
+  <!-- Socialización -->
+  <section class="slide" data-id="socializacion" data-section="Socialización">
+    <p class="eyebrow">Socialización</p>
+    <h2>Compartamos los informes</h2>
+    <p>Dos grupos presentan su informe. Mientras escuchan, comparen con el de su grupo:</p>
+    <ul>
+      <li>¿Llegaron al mismo estado del proyecto, en la fase y en la semana?</li>
+      <li>¿Encontraron las mismas causas?</li>
+      <li>¿Propusieron las mismas acciones para la semana 4?</li>
+      <li>¿El mensaje para Catalina le da la información que necesita para decidir?</li>
+    </ul>
+    <p>Para terminar, volvemos a la pregunta del comienzo: con las 127 horas trabajadas de las 132 planeadas, ¿el proyecto iba bien?</p>
+  </section>
+
+  <!-- Cierre -->
+  <section class="slide" data-id="cierre" data-section="Cierre">
+    <p class="eyebrow">Cierre</p>
+    <h2>Para continuar</h2>
+    <p>Lo que construyeron hoy es el reporte de estado del proyecto que el gerente de planificación presenta en cada reunión semanal, acompañado del informe para el cliente. En el proyecto del curso, el acta de cada reunión semanal incluye este reporte con las horas, el valor planeado y el valor ganado de su equipo. Les recomiendo guardar su informe como referencia.</p>
+    <p>Quedo atenta a sus preguntas.</p>
+    <div class="sign"><span class="avatar">DA</span><div><small>Saludos,</small><b>Diana Angélica</b></div></div>
+  </section>
+
+</main>
+
+<nav class="controls" aria-label="Navegación del encuentro">
+  <div class="controls-inner">
+    <button type="button" id="prev">Anterior</button>
+    <div class="dots" id="dots"></div>
+    <button type="button" class="primary" id="next">Siguiente</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var bar = document.getElementById('bar');
+  var dots = document.getElementById('dots');
+  var sectionName = document.getElementById('sectionName');
+  var current = 0;
+  var KEY = 'encuentro-tsp-e6-diapositiva';
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', s.querySelector('h1,h2').textContent);
+    b.addEventListener('click', function(){ go(i, true); });
+    dots.appendChild(b);
+  });
+
+  function go(i, focus){
+    if (i < 0 || i >= slides.length) return;
+    current = i;
+    slides.forEach(function(s, j){ s.hidden = j !== i; });
+    Array.prototype.forEach.call(dots.children, function(d, j){
+      d.classList.toggle('on', j === i);
+      d.classList.toggle('done', j < i);
+      if (j === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+    });
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    sectionName.textContent = slides[i].getAttribute('data-section');
+    var id = slides[i].getAttribute('data-id');
+    if (location.hash !== '#' + id) { try { history.replaceState(null, '', '#' + id); } catch(e){ location.hash = id; } }
+    store.set(KEY, id);
+    window.scrollTo(0, 0);
+    if (focus) { var h = slides[i].querySelector('h1,h2'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+  }
+  function indexOf(id){
+    for (var i = 0; i < slides.length; i++) if (slides[i].getAttribute('data-id') === id) return i;
+    return -1;
+  }
+
+
+  // Verificación de las casillas antes de avanzar
+  function parseNum(v){ v = (v || '').trim().replace(/\s/g,'').replace(',', '.'); return v === '' ? NaN : Number(v); }
+  function checkSlide(s){
+    var cells = s.querySelectorAll('input.cell');
+    if (!cells.length) return true;
+    var ok = true;
+    Array.prototype.forEach.call(cells, function(c){
+      var good = Math.abs(parseNum(c.value) - Number(c.getAttribute('data-answer'))) < 0.01;
+      c.classList.toggle('wrong', !good);
+      c.setAttribute('aria-invalid', good ? 'false' : 'true');
+      if (!good) ok = false;
+    });
+    var msg = s.querySelector('.check-msg');
+    if (msg) msg.hidden = ok;
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input.cell'), function(c){
+    c.addEventListener('input', function(){ c.classList.remove('wrong'); c.removeAttribute('aria-invalid'); });
+  });
+
+  prev.addEventListener('click', function(){ go(current - 1, true); });
+  next.addEventListener('click', function(){ if (checkSlide(slides[current])) go(current + 1, true); });
+  document.addEventListener('keydown', function(e){
+    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+    if (e.key === 'ArrowRight' && checkSlide(slides[current])) go(current + 1, true);
+    if (e.key === 'ArrowLeft') go(current - 1, true);
+  });
+  window.addEventListener('hashchange', function(){
+    var i = indexOf(location.hash.slice(1));
+    if (i >= 0 && i !== current) go(i, false);
+  });
+
+  var start = indexOf(location.hash.slice(1));
+  if (start < 0) start = indexOf(store.get(KEY) || '');
+  go(start < 0 ? 0 : start, false);
+
+  // Copia del formato del informe
+  var status = document.getElementById('copyStatus');
+  var tpl = document.getElementById('plantilla');
+  document.getElementById('copyTemplate').addEventListener('click', function(){
+    var html = tpl.innerHTML, text = tpl.innerText;
+    function done(){ status.textContent = 'Formato copiado. Péguenlo en su documento.'; }
+    function fallback(){
+      var r = document.createRange(); r.selectNodeContents(tpl);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+      if (ok) { sel.removeAllRanges(); done(); }
+      else { status.textContent = 'El formato quedó seleccionado; cópienlo con Ctrl+C o Cmd+C.'; }
+    }
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        var item = new ClipboardItem({
+          'text/html': new Blob([html], {type:'text/html'}),
+          'text/plain': new Blob([text], {type:'text/plain'})
+        });
+        navigator.clipboard.write([item]).then(done, fallback);
+      } else { fallback(); }
+    } catch(e){ fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
