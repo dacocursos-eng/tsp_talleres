@@ -521,8 +521,19 @@ input.cell.wrong{border-color:#c62828; background:#fdecea; color:#8e1b1b}
     return ok;
   }
   Array.prototype.forEach.call(document.querySelectorAll('input.cell'), function(c){
-    c.addEventListener('input', function(){ c.classList.remove('wrong'); c.removeAttribute('aria-invalid'); });
+    c.addEventListener('input', function(){ c.classList.remove('wrong'); c.removeAttribute('aria-invalid'); saveCells(); });
   });
+  var CELLS_KEY = 'encuentro-tsp-e6-casillas';
+  function saveCells(){
+    var vals = Array.prototype.map.call(document.querySelectorAll('input.cell'), function(c){ return c.value; });
+    store.set(CELLS_KEY, JSON.stringify(vals));
+  }
+  (function restoreCells(){
+    var saved; try { saved = JSON.parse(store.get(CELLS_KEY) || '[]'); } catch(e){ saved = []; }
+    Array.prototype.forEach.call(document.querySelectorAll('input.cell'), function(c, i){
+      if (typeof saved[i] === 'string') c.value = saved[i];
+    });
+  })();
 
   prev.addEventListener('click', function(){ go(current - 1, true); });
   next.addEventListener('click', function(){ if (checkSlide(slides[current])) go(current + 1, true); });
