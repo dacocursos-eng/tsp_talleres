@@ -233,6 +233,31 @@ table.edit button{padding:6px 10px; font-size:var(--step--1)}
 #labSvg .guide{stroke:var(--warn); stroke-width:1.5; stroke-dasharray:4 4}
 #labSvg text.estl{fill:var(--warn); font-weight:700}
 #labMsg, #agMsg{max-width:none}
+:root{--kb:#7a4fa0}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--kb:#c49be8} }
+:root[data-theme="dark"]{--kb:#c49be8}
+.lab.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:860px){ .lab.even{grid-template-columns:1fr} }
+.eqs{display:flex; flex-direction:column; gap:10px; min-width:0}
+.eq{border-left:4px solid var(--line); background:var(--surface-2); border-radius:6px; padding:10px 14px; display:flex; flex-direction:column; gap:6px}
+.eq h3{font-family:var(--font-body); font-size:var(--step-0); font-weight:700}
+.eq p{font-size:var(--step--1)}
+.eq .formula{font-size:var(--step-0); background:none; border:0; padding:0; max-width:none; overflow-wrap:anywhere}
+.eq .formula b{font-family:var(--font-display)}
+.eq.m{border-left-color:var(--ink)} .eq.m h3, .eq.m .formula b{color:var(--ink)}
+.eq.a{border-left-color:var(--ok)} .eq.a h3, .eq.a .formula b{color:var(--ok)}
+.eq.b{border-left-color:var(--kb)} .eq.b h3, .eq.b .formula b{color:var(--kb)}
+.eq.e{border-left-color:var(--warn)} .eq.e h3, .eq.e .formula b{color:var(--warn)}
+.key.mean{width:13px; height:13px; border:2px solid var(--ink); border-radius:50%; background:transparent}
+.key.ka{border-color:var(--ok); border-top-style:dashed}
+.key.kb{width:11px; height:11px; border:0; border-radius:50%; background:var(--kb)}
+#labSvg .mean{fill:none; stroke:var(--ink); stroke-width:2.5}
+#labSvg .slope{fill:none; stroke:var(--ok); stroke-width:2; stroke-dasharray:5 4}
+#labSvg text.slopel{fill:var(--ok); font-weight:700}
+#labSvg .bpt{fill:var(--kb); stroke:var(--surface); stroke-width:2}
+#labSvg text.bl{fill:var(--kb); font-weight:700}
+#labSvg text.estl, #labSvg text.slopel, #labSvg text.bl{paint-order:stroke; stroke:var(--surface-2); stroke-width:4px; stroke-linejoin:round}
+table.edit td[data-c]{color:var(--muted); vertical-align:middle}
 .key.bar{width:14px; height:11px; border:1px solid var(--accent); background:var(--accent-soft)}
 #agSvg .grid{stroke:var(--line); stroke-width:1}
 #agSvg .axis{stroke:var(--muted); stroke-width:1.5}
@@ -463,57 +488,33 @@ public class Presupuesto {
   <section class="slide" data-id="regresion" data-section="Recordatorio">
     <p class="eyebrow">Recordatorio</p>
     <h2>La regresión lineal</h2>
-    <p>La suma de los componentes es la estimación inicial X. Para cada estimación existe un tamaño real Y, que el equipo conoce cuando termina el proyecto. Con las parejas de tamaño estimado y tamaño real de al menos tres proyectos anteriores, la regresión lineal corrige la estimación nueva según la forma en que el equipo suele estimar:</p>
+    <p>La suma de los componentes es la estimación inicial X. Para cada estimación existe un tamaño real Y, que el equipo conoce cuando termina el proyecto. Con las parejas de tamaño estimado y tamaño real de al menos tres proyectos anteriores, la regresión lineal traza la recta que mejor resume la forma en que el equipo estima, y con ella corrige la estimación nueva:</p>
     <p class="formula"><em>Y</em> = A × X + B</p>
-    <div class="cols">
-      <div class="panel"><h3>El parámetro A</h3><p class="formula">A = (Σ x<sub>i</sub> y<sub>i</sub> − n · <span class="ov">x</span> · <span class="ov">y</span>) ÷ (Σ x<sub>i</sub><sup>2</sup> − n · <span class="ov">x</span><sup>2</sup>)</p><p>Es la inclinación de la recta: cuántas LOC reales corresponden, en promedio, a cada LOC estimada.</p></div>
-      <div class="panel"><h3>El parámetro B</h3><p class="formula">B = <span class="ov">y</span> − A · <span class="ov">x</span></p><p>Es el punto donde la recta corta el eje vertical.</p></div>
-    </div>
-    <p>En las fórmulas, x<sub>i</sub> y y<sub>i</sub> son el tamaño estimado y el tamaño real de cada proyecto anterior, n es el número de proyectos, y <span class="ov">x</span> y <span class="ov">y</span> son los promedios. El resultado Y es el tamaño que el equipo usa en todos sus planes. En un relanzamiento, X y Y corresponden a las LOC agregadas y modificadas. La lectura recomienda hacer este proceso también por componente para obtener una mejor estimación.</p>
-    <div class="turn">
-      <h3>Su turno</h3>
-      <p>Estos son los tamaños agregados y modificados de los cuatro proyectos anteriores del equipo. Completen la tabla y calculen A, B y el tamaño corregido Y del segundo ciclo, con X = 550.</p>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Proyecto</th><th class="num">x (estimado)</th><th class="num">y (real)</th><th class="num">x · y</th><th class="num">x<sup>2</sup></th></tr>
-          <tr><td>Encuestas en línea</td><td class="num">300</td><td class="num">430</td><td class="num">129.000</td><td class="num">90.000</td></tr>
-          <tr><td>Agenda de citas</td><td class="num">400</td><td class="num">500</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDAyOjdwc3Q=" aria-label="x por y de Agenda de citas"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDYxOjdwc3Q=" aria-label="x al cuadrado de Agenda de citas"></td></tr>
-          <tr><td>Inventario de una tienda</td><td class="num">700</td><td class="num">850</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwNTk1Ojdwc3Q=" aria-label="x por y de Inventario de una tienda"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDk0Ojdwc3Q=" aria-label="x al cuadrado de Inventario de una tienda"></td></tr>
-          <tr><td>Mi plata en orden, primer ciclo</td><td class="num">1.000</td><td class="num">1.260</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDYyMTo3cHN0" aria-label="x por y del primer ciclo"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDAwMTo3cHN0" aria-label="x al cuadrado del primer ciclo"></td></tr>
-          <tr class="total"><td>Suma</td><td class="num">2.400</td><td class="num">3.040</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwNDgxMjo3cHN0" aria-label="Suma de x por y"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDQ3MTo3cHN0" aria-label="Suma de x al cuadrado"></td></tr>
-        </table>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Resultado</th><th class="num">Valor</th></tr>
-          <tr><td>Promedio de x</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDA2Ojdwc3Q=" aria-label="Promedio de x"></td></tr>
-          <tr><td>Promedio de y</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDY3Ojdwc3Q=" aria-label="Promedio de y"></td></tr>
-          <tr><td>A</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="Mi4xOjdwc3Q=" aria-label="Parámetro A"></td></tr>
-          <tr><td>B</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDQ6N3BzdA==" aria-label="Parámetro B"></td></tr>
-          <tr><td>Tamaño corregido Y del segundo ciclo</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDA3Ojdwc3Q=" aria-label="Tamaño corregido Y"></td></tr>
-        </table>
-      </div>
-      <p class="check-msg" role="alert" hidden>Revisen los valores marcados en rojo. Verifiquen los productos de cada fila y reemplacen las sumas y los promedios en las fórmulas de A y de B.</p>
-    </div>
-  </section>
-
-  <section class="slide" data-id="grafica" data-section="La gráfica de PROBE">
-    <p class="eyebrow">La gráfica de PROBE</p>
-    <h2>La regresión con sus datos</h2>
-    <p>La gráfica muestra los proyectos anteriores, la recta Y = A × X + B que resulta de la regresión y la estimación del segundo ciclo. La línea punteada Y = X marca dónde quedaría un proyecto con un tamaño real igual al estimado. Cuando cambian un dato, la recta, los parámetros y la estimación se recalculan.</p>
-    <div class="lab">
-      <div class="lab-data">
-        <div class="table-wrap">
-          <table class="edit" id="labTable">
-            <thead><tr><th>Proyecto</th><th class="num">x (estimado)</th><th class="num">y (real)</th><th><span class="sr">Quitar</span></th></tr></thead>
-            <tbody id="labRows"></tbody>
-          </table>
+    <p>En las fórmulas, x<sub>i</sub> y y<sub>i</sub> son el tamaño estimado y el tamaño real de cada proyecto anterior, y n es el número de proyectos. A la izquierda está cada fórmula con los datos de la tabla reemplazados; a la derecha, lo que cada resultado representa en la gráfica, con el mismo color. La línea punteada Y = X marca dónde quedaría un proyecto con un tamaño real igual al estimado.</p>
+    <div class="lab even">
+      <div class="eqs">
+        <div class="eq m">
+          <h3>Los promedios</h3>
+          <p class="formula"><span class="ov">x</span> = Σ x<sub>i</sub> ÷ n = <span id="fSx">–</span> ÷ <span id="fN1">–</span> = <b id="fMx">–</b></p>
+          <p class="formula"><span class="ov">y</span> = Σ y<sub>i</sub> ÷ n = <span id="fSy">–</span> ÷ <span id="fN2">–</span> = <b id="fMy">–</b></p>
+          <p>Son el centro de los datos. La recta siempre pasa por el punto (<span class="ov">x</span>, <span class="ov">y</span>).</p>
         </div>
-        <div class="actions">
-          <button type="button" id="labAdd">Agregar proyecto</button>
-          <button type="button" id="labReset">Restablecer datos del caso</button>
+        <div class="eq a">
+          <h3>El parámetro A</h3>
+          <p class="formula">A = (Σ x<sub>i</sub> y<sub>i</sub> − n · <span class="ov">x</span> · <span class="ov">y</span>) ÷ (Σ x<sub>i</sub><sup>2</sup> − n · <span class="ov">x</span><sup>2</sup>)</p>
+          <p class="formula">A = (<span id="fSxy">–</span> − <span id="fN3">–</span> × <span id="fMx2">–</span> × <span id="fMy2">–</span>) ÷ (<span id="fSxx">–</span> − <span id="fN4">–</span> × <span id="fMx3">–</span><sup>2</sup>) = <span id="fNum">–</span> ÷ <span id="fDen">–</span> = <b id="fA">–</b></p>
+          <p>Es la inclinación de la recta: por cada <span id="fDx">–</span> LOC estimadas, el tamaño real sube <span id="fDy">–</span> LOC.</p>
         </div>
-        <label class="lab-x">X del segundo ciclo <input class="dato" id="labX" type="text" inputmode="decimal" autocomplete="off"></label>
+        <div class="eq b">
+          <h3>El parámetro B</h3>
+          <p class="formula">B = <span class="ov">y</span> − A · <span class="ov">x</span> = <span id="fMy3">–</span> − <span id="fA2">–</span> × <span id="fMx4">–</span> = <b id="fB">–</b></p>
+          <p>Es el punto donde la recta corta el eje vertical, y la ubica para que pase por el centro de los datos.</p>
+        </div>
+        <div class="eq e">
+          <h3>La estimación</h3>
+          <p class="formula">Y = A × X + B = <span id="fA3">–</span> × <span id="fX">–</span> + <span id="fB2">–</span> = <b id="fY">–</b></p>
+          <p>Es el tamaño corregido del segundo ciclo, el que el equipo usa en todos sus planes.</p>
+        </div>
       </div>
       <div class="lab-chart">
         <div class="diagram"><svg id="labSvg" viewBox="0 0 560 400" role="img" aria-labelledby="labTitle"><title id="labTitle">Gráfica de la regresión de PROBE</title></svg></div>
@@ -521,22 +522,32 @@ public class Presupuesto {
           <span><i class="key pt"></i>Proyectos anteriores</span>
           <span><i class="key reg"></i>Y = A × X + B</span>
           <span><i class="key ref"></i>Y = X</span>
+          <span><i class="key mean"></i>Promedios</span>
+          <span><i class="key ka"></i>Inclinación A</span>
+          <span><i class="key kb"></i>Corte B</span>
           <span><i class="key est"></i>Segundo ciclo</span>
         </div>
       </div>
     </div>
-    <div class="cols four" id="labStats" aria-live="polite">
-      <div class="panel stat"><small>A</small><b id="stA">–</b></div>
-      <div class="panel stat"><small>B</small><b id="stB">–</b></div>
-      <div class="panel stat"><small>Promedios de x y de y</small><b id="stM">–</b></div>
-      <div class="panel stat"><small>Tamaño corregido Y</small><b id="stY">–</b></div>
+    <div class="table-wrap">
+      <table class="edit" id="labTable">
+        <thead><tr><th>Proyecto</th><th class="num">x (estimado)</th><th class="num">y (real)</th><th class="num">x · y</th><th class="num">x<sup>2</sup></th><th><span class="sr">Quitar</span></th></tr></thead>
+        <tbody id="labRows"></tbody>
+        <tfoot><tr class="total"><td>Suma</td><td class="num" id="tSx"></td><td class="num" id="tSy"></td><td class="num" id="tSxy"></td><td class="num" id="tSxx"></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="button" id="labAdd">Agregar proyecto</button>
+      <button type="button" id="labReset">Restablecer datos del caso</button>
+      <label class="lab-x">X del segundo ciclo <input class="dato" id="labX" type="text" inputmode="decimal" autocomplete="off"></label>
     </div>
     <p class="check-msg" id="labMsg" role="status" hidden></p>
+    <p>En un relanzamiento, X y Y corresponden a las LOC agregadas y modificadas. La lectura recomienda hacer este proceso también por componente para obtener una mejor estimación.</p>
     <div class="turn">
       <h3>Su turno</h3>
       <ol>
-        <li>Los cuatro proyectos quedan por encima de la línea Y = X. ¿Qué dice eso de la forma en que estima el equipo?</li>
-        <li>Cambien el tamaño real de Encuestas en línea de 430 a 700. ¿Qué pasa con A, con B y con el tamaño corregido del segundo ciclo? ¿Por qué un solo proyecto mueve tanto la recta?</li>
+        <li>Los cuatro proyectos quedan por encima de la línea Y = X. ¿Qué dice eso de la forma en que estima el equipo, y cómo se refleja en los valores de A y de B?</li>
+        <li>Cambien el tamaño real de Encuestas en línea de 430 a 700. ¿Qué términos de las fórmulas cambian? ¿Qué pasa con A, con B y con el tamaño corregido del segundo ciclo, y por qué un solo proyecto mueve tanto la recta?</li>
         <li>Restablezcan los datos y quiten proyectos hasta dejar dos. ¿Qué muestra la gráfica y por qué la lectura pide al menos tres proyectos?</li>
         <li>Si su equipo del curso registró el tamaño estimado y el tamaño real de sus entregas, escriban esos datos en la tabla y observen hacia dónde se inclina la recta.</li>
       </ol>
@@ -581,10 +592,10 @@ public class Presupuesto {
   <section class="slide" data-id="grafica-agenda" data-section="La gráfica de la agenda">
     <p class="eyebrow">La gráfica de la agenda</p>
     <h2>La agenda con sus datos</h2>
-    <p>La gráfica muestra el valor planeado de cada semana en barras y el valor planeado acumulado en la línea, hasta llegar a 100 en la semana de entrega. El tamaño corregido Y viene de la gráfica de PROBE: cuando cambian los datos de la regresión, la agenda se recalcula. Aquí pueden cambiar la productividad del equipo y las horas disponibles de cada semana.</p>
+    <p>La gráfica muestra el valor planeado de cada semana en barras y el valor planeado acumulado en la línea, hasta llegar a 100 en la semana de entrega. El tamaño corregido Y viene de la gráfica de la regresión: cuando cambian sus datos, la agenda se recalcula. Aquí pueden cambiar la productividad del equipo y las horas disponibles de cada semana.</p>
     <div class="lab">
       <div class="lab-data">
-        <div class="panel stat"><small>Tamaño corregido Y, desde la gráfica de PROBE</small><b id="agY">–</b></div>
+        <div class="panel stat"><small>Tamaño corregido Y, desde la regresión</small><b id="agY">–</b></div>
         <label class="lab-x">Productividad (LOC por hora) <input class="dato" id="agProd" type="text" inputmode="decimal" autocomplete="off"></label>
         <label class="lab-x">Horas disponibles por semana <input class="dato" id="agBase" type="text" inputmode="decimal" autocomplete="off"></label>
         <div class="actions">
@@ -618,7 +629,7 @@ public class Presupuesto {
       <ol>
         <li>Comparen la agenda de la gráfica con la que construyeron en la tabla anterior. ¿Coinciden la semana de entrega y el valor planeado de cada semana?</li>
         <li>Cambien las horas disponibles de una semana o la productividad del equipo. ¿Cuál de los dos datos mueve más la fecha de entrega?</li>
-        <li>Vuelvan a la gráfica de PROBE y cambien el tamaño real de Encuestas en línea de 430 a 700. ¿Qué pasa con las horas y con la semana de entrega? Después restablezcan los datos del caso.</li>
+        <li>Vuelvan a la gráfica de la regresión y cambien el tamaño real de Encuestas en línea de 430 a 700. ¿Qué pasa con las horas y con la semana de entrega? Después restablezcan los datos del caso.</li>
         <li>¿Cuántas horas por semana necesitaría el equipo para entregar en las dos semanas que propone Catalina? ¿Es viable con un equipo de cuatro personas?</li>
       </ol>
     </div>
@@ -855,6 +866,7 @@ public class Presupuesto {
         td.appendChild(input(c[0], c[1], c[2], c[3], i));
         tr.appendChild(td);
       });
+      ['xy','xx'].forEach(function(k){ var tdc = document.createElement('td'); tdc.className = 'num'; tdc.setAttribute('data-c', k); tr.appendChild(tdc); });
       var td = document.createElement('td');
       var b = document.createElement('button');
       b.type = 'button'; b.textContent = 'Quitar'; b.setAttribute('aria-label', 'Quitar ' + names);
@@ -884,8 +896,8 @@ public class Presupuesto {
     });
     var xn = parseNum(xEl.value);
     var n = pts.length, A = NaN, B = NaN, mx = NaN, my = NaN, yEst = NaN, note = '';
+    var sumX = 0, sumY = 0, sxy = 0, sxx = 0;
     if (n >= 1) {
-      var sumX = 0, sumY = 0, sxy = 0, sxx = 0;
       pts.forEach(function(q){ sumX += q.x; sumY += q.y; sxy += q.x * q.y; sxx += q.x * q.x; });
       mx = sumX / n; my = sumY / n;
       var den = sxx - n * mx * mx;
@@ -900,10 +912,26 @@ public class Presupuesto {
     if (agReady) drawAgenda();
     msg.textContent = note; msg.hidden = !note;
 
-    document.getElementById('stA').textContent = isFinite(A) ? fmt(A, 3) : '–';
-    document.getElementById('stB').textContent = isFinite(B) ? fmt(B, 1) : '–';
-    document.getElementById('stM').textContent = n ? fmt(mx, 1) + ' y ' + fmt(my, 1) : '–';
-    document.getElementById('stY').textContent = isFinite(yEst) ? fmt(Math.round(yEst), 0) + ' LOC' : '–';
+    Array.prototype.forEach.call(rowsEl.children, function(tr, i){
+      var r = lab.rows[i], x = parseNum(r.x), y = parseNum(r.y), ok = isFinite(x) && isFinite(y) && x >= 0 && y >= 0;
+      tr.querySelector('[data-c="xy"]').textContent = ok ? fmt(x * y, 2) : '';
+      tr.querySelector('[data-c="xx"]').textContent = ok ? fmt(x * x, 2) : '';
+    });
+    var has = n >= 1, fit = isFinite(A);
+    function put(id, v){ document.getElementById(id).textContent = v; }
+    function d(v, k){ return isFinite(v) ? fmt(v, k) : '–'; }
+    put('tSx', has ? fmt(sumX, 2) : ''); put('tSy', has ? fmt(sumY, 2) : '');
+    put('tSxy', has ? fmt(sxy, 2) : ''); put('tSxx', has ? fmt(sxx, 2) : '');
+    ['fN1','fN2','fN3','fN4'].forEach(function(id){ put(id, has ? String(n) : '–'); });
+    put('fSx', has ? fmt(sumX, 2) : '–'); put('fSy', has ? fmt(sumY, 2) : '–');
+    put('fSxy', has ? fmt(sxy, 2) : '–'); put('fSxx', has ? fmt(sxx, 2) : '–');
+    ['fMx','fMx2','fMx3','fMx4'].forEach(function(id){ put(id, d(mx, 2)); });
+    ['fMy','fMy2','fMy3'].forEach(function(id){ put(id, d(my, 2)); });
+    put('fNum', has ? d(sxy - n * mx * my, 2) : '–'); put('fDen', has ? d(sxx - n * mx * mx, 2) : '–');
+    ['fA','fA2','fA3'].forEach(function(id){ put(id, d(A, 3)); });
+    ['fB','fB2'].forEach(function(id){ put(id, d(B, 2)); });
+    put('fX', d(xn, 2));
+    put('fY', isFinite(yEst) ? fmt(yEst, 2) + ' LOC' : '–');
 
     while (svg.lastChild && svg.lastChild.nodeName !== 'title') svg.removeChild(svg.lastChild);
     var L = 64, R = 540, T = 18, Bt = 340;
@@ -913,6 +941,7 @@ public class Presupuesto {
     if (isFinite(yEst)) maxV = Math.max(maxV, yEst);
     var step = niceStep(maxV * 1.08);
     var top = Math.ceil(maxV * 1.08 / step) * step;
+    put('fDx', fit ? fmt(step, 0) : '–'); put('fDy', fit ? fmt(A * step, 1) : '–');
     function sx(v){ return L + v / top * (R - L); }
     function sy(v){ return Bt - v / top * (Bt - T); }
     for (var t = 0; t <= top + 1e-9; t += step) {
@@ -935,6 +964,17 @@ public class Presupuesto {
         if (y1 > top) { x1 = clipX(top); y1 = top; } else if (y1 < 0) { x1 = clipX(0); y1 = 0; }
       }
       if (x1 > x0 || A === 0) el('line', {'class':'reg', x1:sx(x0), y1:sy(y0), x2:sx(x1), y2:sy(y1)});
+      var dx = step, fx = mx, fy = my;
+      if (mx + dx > top || my + A * dx > top || my + A * dx < 0) { fx = mx - dx; fy = my - A * dx; }
+      if (fx >= 0 && fy >= 0 && fx + dx <= top && fy + A * dx <= top && fy + A * dx >= 0) {
+        el('path', {'class':'slope', d:'M ' + sx(fx) + ' ' + sy(fy) + ' L ' + sx(fx + dx) + ' ' + sy(fy) + ' L ' + sx(fx + dx) + ' ' + sy(fy + A * dx)});
+        el('text', {'class':'slopel', x:(sx(fx) + sx(fx + dx)) / 2, y:sy(fy) + 16, 'text-anchor':'middle'}, '+' + fmt(dx, 0));
+        el('text', {'class':'slopel', x:sx(fx + dx) + 6, y:(sy(fy) + sy(fy + A * dx)) / 2 + 4, 'text-anchor':'start'}, (A * dx >= 0 ? '+' : '') + fmt(A * dx, 1));
+      }
+      if (B >= 0 && B <= top) {
+        el('circle', {'class':'bpt', cx:sx(0), cy:sy(B), r:6});
+        el('text', {'class':'bl', x:sx(0) + 10, y:sy(B) - 8, 'text-anchor':'start'}, 'B = ' + fmt(B, 1));
+      }
     }
     pts.forEach(function(q){
       var c = el('circle', {'class':'pt', cx:sx(q.x), cy:sy(q.y), r:7});
@@ -942,13 +982,15 @@ public class Presupuesto {
       tt.textContent = (q.p || 'Proyecto') + ': x = ' + fmt(q.x, 2) + ', y = ' + fmt(q.y, 2);
       c.appendChild(tt);
     });
+    if (n >= 1) {
+      el('circle', {'class':'mean', cx:sx(mx), cy:sy(my), r:9});
+    }
     if (isFinite(yEst) && yEst >= 0) {
       el('line', {'class':'guide', x1:sx(xn), y1:Bt, x2:sx(xn), y2:sy(yEst)});
       el('line', {'class':'guide', x1:L, y1:sy(yEst), x2:sx(xn), y2:sy(yEst)});
       el('circle', {'class':'est', cx:sx(xn), cy:sy(yEst), r:8});
-      var right = sx(xn) > (L + R) * 0.6;
-      var up = A < 0 || right;
-      el('text', {'class':'estl', x:sx(xn) + (right ? -12 : 12), y:sy(yEst) + (up ? -14 : 24), 'text-anchor': right ? 'end' : 'start'}, 'X = ' + fmt(xn, 1) + ' → Y = ' + fmt(Math.round(yEst), 0));
+      var leftRoom = sx(xn) - L > 150;
+      el('text', {'class':'estl', x:sx(xn) + (leftRoom ? -12 : 12), y:sy(yEst) + (leftRoom ? -12 : 24), 'text-anchor': leftRoom ? 'end' : 'start'}, 'X = ' + fmt(xn, 1) + ' → Y = ' + fmt(Math.round(yEst), 0));
     }
   }
   xEl.value = lab.x;
