@@ -216,7 +216,7 @@ input.dato:focus-visible{outline:3px solid var(--accent); outline-offset:1px}
 table.edit button{padding:6px 10px; font-size:var(--step--1)}
 .lab-x{display:flex; align-items:center; gap:10px; font-weight:600}
 .lab-x input.dato{width:6.5rem; text-align:right}
-.lab-chart .diagram svg{min-width:22rem; max-width:none}
+.lab-chart .diagram svg{min-width:0; max-width:none}
 .key{display:inline-block; width:22px; height:0; border-top:3px solid; vertical-align:middle; margin-right:6px}
 .key.pt{width:11px; height:11px; border:0; border-radius:50%; background:var(--slate)}
 .key.est{width:11px; height:11px; border:0; border-radius:50%; background:var(--warn)}
@@ -232,7 +232,18 @@ table.edit button{padding:6px 10px; font-size:var(--step--1)}
 #labSvg .est{fill:var(--warn); stroke:var(--surface); stroke-width:2}
 #labSvg .guide{stroke:var(--warn); stroke-width:1.5; stroke-dasharray:4 4}
 #labSvg text.estl{fill:var(--warn); font-weight:700}
-#labMsg{max-width:none}
+#labMsg, #agMsg{max-width:none}
+.key.bar{width:14px; height:11px; border:1px solid var(--accent); background:var(--accent-soft)}
+#agSvg .grid{stroke:var(--line); stroke-width:1}
+#agSvg .axis{stroke:var(--muted); stroke-width:1.5}
+#agSvg text{fill:var(--muted); font-family:var(--font-body); font-size:13px}
+#agSvg text.ttl{fill:var(--ink); font-weight:600}
+#agSvg .pvbar{fill:var(--accent-soft); stroke:var(--accent); stroke-width:1}
+#agSvg .reg{stroke:var(--accent); stroke-width:3}
+#agSvg .pt{fill:var(--slate); stroke:var(--surface); stroke-width:2}
+#agSvg .est{fill:var(--warn); stroke:var(--surface); stroke-width:2}
+#agSvg text.estl{fill:var(--warn); font-weight:700}
+#agRows td{white-space:nowrap}
 </style>
 </head><body>
 <header class="top">
@@ -567,6 +578,52 @@ public class Presupuesto {
     </div>
   </section>
 
+  <section class="slide" data-id="grafica-agenda" data-section="La gráfica de la agenda">
+    <p class="eyebrow">La gráfica de la agenda</p>
+    <h2>La agenda con sus datos</h2>
+    <p>La gráfica muestra el valor planeado de cada semana en barras y el valor planeado acumulado en la línea, hasta llegar a 100 en la semana de entrega. El tamaño corregido Y viene de la gráfica de PROBE: cuando cambian los datos de la regresión, la agenda se recalcula. Aquí pueden cambiar la productividad del equipo y las horas disponibles de cada semana.</p>
+    <div class="lab">
+      <div class="lab-data">
+        <div class="panel stat"><small>Tamaño corregido Y, desde la gráfica de PROBE</small><b id="agY">–</b></div>
+        <label class="lab-x">Productividad (LOC por hora) <input class="dato" id="agProd" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label class="lab-x">Horas disponibles por semana <input class="dato" id="agBase" type="text" inputmode="decimal" autocomplete="off"></label>
+        <div class="actions">
+          <button type="button" id="agReset">Restablecer datos del caso</button>
+        </div>
+      </div>
+      <div class="lab-chart">
+        <div class="diagram"><svg id="agSvg" viewBox="0 0 560 400" role="img" aria-labelledby="agTitle"><title id="agTitle">Gráfica de la agenda del segundo ciclo</title></svg></div>
+        <div class="legend">
+          <span><i class="key bar"></i>Valor planeado semanal</span>
+          <span><i class="key reg"></i>Valor planeado acumulado</span>
+          <span><i class="key est"></i>Semana de entrega</span>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+          <table class="edit">
+            <thead><tr><th>Semana</th><th class="num">Horas disponibles</th><th class="num">Horas planeadas</th><th class="num">PV semanal</th><th class="num">PV acumulado</th></tr></thead>
+            <tbody id="agRows"></tbody>
+          </table>
+        </div>
+    <div class="cols four" aria-live="polite">
+      <div class="panel stat"><small>Horas del segundo ciclo</small><b id="agH">–</b></div>
+      <div class="panel stat"><small>Semana de entrega</small><b id="agW">–</b></div>
+      <div class="panel stat"><small>Horas de la última semana</small><b id="agL">–</b></div>
+      <div class="panel stat"><small>Horas por semana para entregar en dos semanas</small><b id="ag2">–</b></div>
+    </div>
+    <p class="check-msg" id="agMsg" role="status" hidden></p>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <ol>
+        <li>Comparen la agenda de la gráfica con la que construyeron en la tabla anterior. ¿Coinciden la semana de entrega y el valor planeado de cada semana?</li>
+        <li>Cambien las horas disponibles de una semana o la productividad del equipo. ¿Cuál de los dos datos mueve más la fecha de entrega?</li>
+        <li>Vuelvan a la gráfica de PROBE y cambien el tamaño real de Encuestas en línea de 430 a 700. ¿Qué pasa con las horas y con la semana de entrega? Después restablezcan los datos del caso.</li>
+        <li>¿Cuántas horas por semana necesitaría el equipo para entregar en las dos semanas que propone Catalina? ¿Es viable con un equipo de cuatro personas?</li>
+      </ol>
+    </div>
+  </section>
+
   <section class="slide" data-id="respuesta" data-section="La respuesta">
     <p class="eyebrow">Recordatorio</p>
     <h2>La respuesta para Catalina</h2>
@@ -775,6 +832,7 @@ public class Presupuesto {
   var svg = document.getElementById('labSvg');
   var msg = document.getElementById('labMsg');
   var NS = 'http://www.w3.org/2000/svg';
+  var labY = NaN, agReady = false;
 
   function fmt(v, d){ return v.toLocaleString('es-CO', {maximumFractionDigits:d, minimumFractionDigits:0}); }
   function saveLab(){ store.set(LAB_KEY, JSON.stringify(lab)); }
@@ -806,11 +864,11 @@ public class Presupuesto {
     });
     document.getElementById('labAdd').disabled = lab.rows.length >= 10;
   }
-  function el(name, attrs, text){
+  function el(name, attrs, text, target){
     var e = document.createElementNS(NS, name);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
     if (text != null) e.textContent = text;
-    svg.appendChild(e);
+    (target || svg).appendChild(e);
     return e;
   }
   function niceStep(max){
@@ -838,6 +896,8 @@ public class Presupuesto {
     else if (n < 3) note = 'Con dos proyectos, la recta pasa exactamente por los dos puntos, sea cual sea su tamaño real. La lectura pide los datos de al menos tres proyectos.';
     if (!isFinite(xn) || xn < 0) { if (!note) note = 'Escriban un número en la X del segundo ciclo para ver su estimación.'; xn = NaN; }
     if (isFinite(A) && isFinite(xn)) yEst = A * xn + B;
+    labY = isFinite(yEst) && yEst > 0 ? Math.round(yEst) : NaN;
+    if (agReady) drawAgenda();
     msg.textContent = note; msg.hidden = !note;
 
     document.getElementById('stA').textContent = isFinite(A) ? fmt(A, 3) : '–';
@@ -900,6 +960,121 @@ public class Presupuesto {
   document.getElementById('labReset').addEventListener('click', function(){
     lab = JSON.parse(JSON.stringify(CASO)); xEl.value = lab.x; saveLab(); renderRows(); draw();
   });
+
+  /* Gráfica de la agenda, encadenada con la regresión */
+  var AG_CASO = { prod:'6,25', base:'28', over:{} };
+  var AG_KEY = 'encuentro-tsp-e7-agenda';
+  var ag;
+  try { ag = JSON.parse(store.get(AG_KEY) || 'null'); } catch(e){ ag = null; }
+  if (!ag || typeof ag.over !== 'object') ag = JSON.parse(JSON.stringify(AG_CASO));
+  var agSvg = document.getElementById('agSvg');
+  var agRows = document.getElementById('agRows');
+  var agProd = document.getElementById('agProd');
+  var agBase = document.getElementById('agBase');
+  var agMsg = document.getElementById('agMsg');
+  var agShown = -1;
+  function saveAg(){ store.set(AG_KEY, JSON.stringify(ag)); }
+  function hoursOf(w, base){
+    var o = ag.over[w];
+    if (o != null) { var v = parseNum(o); return isFinite(v) && v >= 0 ? v : 0; }
+    return base;
+  }
+  function plan(){
+    var prod = parseNum(agProd.value), base = parseNum(agBase.value), note = '';
+    if (!isFinite(base) || base < 0) base = 0;
+    var res = {weeks:[], total:NaN, note:''};
+    if (!isFinite(labY)) { res.note = 'La gráfica de PROBE no tiene un tamaño corregido Y válido. Revisen sus datos para ver la agenda.'; return res; }
+    if (!isFinite(prod) || prod <= 0) { res.note = 'Escriban una productividad mayor que cero.'; return res; }
+    var total = labY / prod, left = total, acc = 0, w = 0;
+    res.total = total;
+    while (left > 1e-9 && w < 30) {
+      w++;
+      var avail = hoursOf(w, base), used = Math.min(avail, left);
+      left -= used; acc += used;
+      res.weeks.push({w:w, avail:avail, used:used, pv:used / total * 100, pva:acc / total * 100});
+    }
+    if (left > 1e-9) res.note = 'Con estas horas por semana el ciclo no termina en 30 semanas. Revisen las horas disponibles.';
+    return res;
+  }
+  function f1(v){ return fmt(Math.round(v * 10) / 10, 1); }
+  function buildAgRows(n, base){
+    var focused = document.activeElement && document.activeElement.getAttribute('data-w');
+    agRows.innerHTML = '';
+    for (var w = 1; w <= n; w++) {
+      var tr = document.createElement('tr');
+      var td0 = document.createElement('td'); td0.textContent = w; tr.appendChild(td0);
+      var td1 = document.createElement('td'); td1.className = 'num';
+      var inp = document.createElement('input');
+      inp.className = 'dato n'; inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+      inp.setAttribute('data-w', w); inp.setAttribute('aria-label', 'Horas disponibles de la semana ' + w);
+      inp.value = ag.over[w] != null ? ag.over[w] : fmt(base, 2);
+      (function(w, inp){ inp.addEventListener('input', function(){ ag.over[w] = inp.value; saveAg(); drawAgenda(); }); })(w, inp);
+      td1.appendChild(inp); tr.appendChild(td1);
+      ['u','p','a'].forEach(function(k){ var td = document.createElement('td'); td.className = 'num'; td.setAttribute('data-k', k); tr.appendChild(td); });
+      agRows.appendChild(tr);
+    }
+    agShown = n;
+    if (focused) { var back = agRows.querySelector('input[data-w="' + focused + '"]'); if (back) { back.focus(); var L = back.value.length; try { back.setSelectionRange(L, L); } catch(e){} } }
+  }
+  function drawAgenda(){
+    var base = parseNum(agBase.value); if (!isFinite(base) || base < 0) base = 0;
+    var r = plan();
+    document.getElementById('agY').textContent = isFinite(labY) ? fmt(labY, 0) + ' LOC' : '–';
+    agMsg.textContent = r.note; agMsg.hidden = !r.note;
+    var n = r.weeks.length;
+    if (n !== agShown) buildAgRows(n, base);
+    Array.prototype.forEach.call(agRows.children, function(tr, i){
+      var wk = r.weeks[i];
+      var inp = tr.querySelector('input');
+      if (ag.over[i + 1] == null && document.activeElement !== inp) inp.value = fmt(base, 2);
+      tr.querySelector('[data-k="u"]').textContent = wk ? f1(wk.used) : '';
+      tr.querySelector('[data-k="p"]').textContent = wk ? f1(wk.pv) : '';
+      tr.querySelector('[data-k="a"]').textContent = wk ? f1(wk.pva) : '';
+    });
+    var ok = n && !r.note;
+    document.getElementById('agH').textContent = isFinite(r.total) ? f1(r.total) : '–';
+    document.getElementById('agW').textContent = ok ? 'Semana ' + n : '–';
+    document.getElementById('agL').textContent = ok ? f1(r.weeks[n - 1].used) : '–';
+    document.getElementById('ag2').textContent = isFinite(r.total) ? f1(r.total / 2) : '–';
+
+    while (agSvg.lastChild && agSvg.lastChild.nodeName !== 'title') agSvg.removeChild(agSvg.lastChild);
+    var L = 64, R = 540, T = 30, Bt = 340;
+    function sy(v){ return Bt - v / 100 * (Bt - T); }
+    for (var t = 0; t <= 100; t += 20) {
+      el('line', {'class':'grid', x1:L, x2:R, y1:sy(t), y2:sy(t)}, null, agSvg);
+      el('text', {x:L - 8, y:sy(t) + 4, 'text-anchor':'end'}, fmt(t, 0), agSvg);
+    }
+    el('line', {'class':'axis', x1:L, x2:R, y1:Bt, y2:Bt}, null, agSvg);
+    el('line', {'class':'axis', x1:L, x2:L, y1:T, y2:Bt}, null, agSvg);
+    el('text', {'class':'ttl', x:(L + R) / 2, y:Bt + 44, 'text-anchor':'middle'}, 'Semana', agSvg);
+    el('text', {'class':'ttl', x:16, y:(T + Bt) / 2, 'text-anchor':'middle', transform:'rotate(-90 16 ' + ((T + Bt) / 2) + ')'}, 'Valor planeado', agSvg);
+    if (!n) return;
+    var slot = (R - L) / n, bw = Math.min(56, slot * 0.6);
+    function cx(i){ return L + slot * (i + 0.5); }
+    var path = '';
+    r.weeks.forEach(function(wk, i){
+      var rect = el('rect', {'class':'pvbar', x:cx(i) - bw / 2, y:sy(wk.pv), width:bw, height:Math.max(0, Bt - sy(wk.pv))}, null, agSvg);
+      var tt = document.createElementNS(NS, 'title'); tt.textContent = 'Semana ' + wk.w + ': ' + f1(wk.used) + ' h, valor planeado ' + f1(wk.pv); rect.appendChild(tt);
+      if (n <= 16 || i % 2 === 0) el('text', {x:cx(i), y:Bt + 18, 'text-anchor':'middle'}, String(wk.w), agSvg);
+      path += (i ? ' L ' : 'M ') + cx(i) + ' ' + sy(wk.pva);
+    });
+    el('path', {'class':'reg', d:path, fill:'none'}, null, agSvg);
+    r.weeks.forEach(function(wk, i){
+      var last = i === n - 1 && !r.note;
+      el('circle', {'class': last ? 'est' : 'pt', cx:cx(i), cy:sy(wk.pva), r: last ? 8 : 6}, null, agSvg);
+    });
+    if (!r.note) {
+      var right = cx(n - 1) > (L + R) * 0.6;
+      el('text', {'class':'estl', x:cx(n - 1) + (right ? -12 : 12), y:sy(100) - 10, 'text-anchor': right ? 'end' : 'start'}, 'Entrega: semana ' + n, agSvg);
+    }
+  }
+  agProd.value = ag.prod; agBase.value = ag.base;
+  agProd.addEventListener('input', function(){ ag.prod = agProd.value; saveAg(); drawAgenda(); });
+  agBase.addEventListener('input', function(){ ag.base = agBase.value; saveAg(); drawAgenda(); });
+  document.getElementById('agReset').addEventListener('click', function(){
+    ag = JSON.parse(JSON.stringify(AG_CASO)); agProd.value = ag.prod; agBase.value = ag.base; saveAg(); agShown = -1; drawAgenda();
+  });
+  agReady = true;
   renderRows();
   draw();
 })();
