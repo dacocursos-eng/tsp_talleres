@@ -343,12 +343,13 @@ table.edit td[data-c]{color:var(--muted); vertical-align:middle}
       <div class="panel"><h3>Las herramientas</h3><p>Contar las líneas de código (LOC) a mano toma mucho tiempo y produce errores. Existen herramientas libres que las cuentan de forma automática y con el mismo método cada vez.</p></div>
       <div class="panel"><h3>Los componentes</h3><p>La estimación es más acertada cuando se suma el tamaño de cada componente del producto que cuando se estima el producto como una sola unidad.</p></div>
     </div>
+    <p>Para juzgar la calidad de un dato se revisan tres aspectos: cuándo se registró (en el momento o después, de memoria), con qué método (una herramienta o un conteo manual, siempre igual) y si está completo (con el detalle que necesita la estimación).</p>
+    <div class="note"><b>Ejemplo.</b> Sofía contó el tamaño final del producto con una herramienta de conteo de LOC. El dato sirve para estimar porque es el tamaño real del primer ciclo, el que se compara con lo estimado. Su calidad es alta: se registró al cierre del ciclo, con un método automático que da el mismo resultado cada vez, y está completo.</div>
     <div class="turn">
       <h3>Su turno</h3>
-      <p>Andrés revisa lo que el equipo registró en el primer ciclo:</p>
+      <p>Andrés revisa los demás datos que el equipo registró en el primer ciclo. Evalúen cada uno como en el ejemplo:</p>
       <ul>
         <li>Las horas de cada tarea, que cada integrante registró en la herramienta del equipo al terminar su jornada.</li>
-        <li>El tamaño final del producto, que Sofía contó con una herramienta de conteo de LOC.</li>
         <li>El tamaño estimado en el lanzamiento, registrado como un total del producto, sin el detalle por componente.</li>
         <li>Las horas de Mateo de las semanas 3 y 4, que anotó de memoria al cierre del ciclo.</li>
         <li>El tamaño estimado y el tamaño real de tres proyectos anteriores del equipo.</li>
@@ -370,13 +371,19 @@ table.edit td[data-c]{color:var(--muted); vertical-align:middle}
       <div class="panel"><h3>Medidas lógicas</h3><p>Agrupan entidades físicas según un estándar de conteo propio del lenguaje, que busca contar las líneas ejecutables. En C, por ejemplo, contar las líneas que terminan en punto y coma es una medida lógica.</p></div>
     </div>
     <p>Las medidas lógicas dependen del lenguaje: una aplicación con JavaScript en los controladores y PHP en el modelo requiere dos estándares de conteo. Además, el número de LOC depende de quién programa: una persona con experiencia resuelve un problema con menos líneas que una principiante.</p>
+    <p>El equipo definió dos estándares de conteo para Java:</p>
+    <ul>
+      <li><b>Estándar físico:</b> cuenta todas las líneas que tienen texto, incluidos los comentarios y las llaves. Las líneas en blanco no cuentan.</li>
+      <li><b>Estándar lógico:</b> cuenta 1 por cada instrucción que termina en punto y coma y 1 por cada encabezado de clase, de método, de <code>if</code> o de <code>for</code>. Los comentarios, las llaves solas y las líneas en blanco no cuentan.</li>
+    </ul>
+    <p>Por ejemplo, este método tiene 4 líneas con texto: su tamaño físico es 4. Su tamaño lógico es 2: el encabezado del método y la instrucción <code>return</code>, que termina en punto y coma. El comentario y la llave de cierre no cuentan en el estándar lógico.</p>
+<pre class="code"><code>// Suma dos valores
+public int sumar(int a, int b) {
+    return a + b;
+}</code></pre>
     <div class="turn">
       <h3>Su turno</h3>
       <p>Este es un fragmento del primer ciclo, escrito por Mateo. Cuenten su tamaño con los dos estándares del equipo:</p>
-      <ul>
-        <li><b>Estándar físico:</b> cuenta todas las líneas que tienen texto, incluidos los comentarios y las llaves. Las líneas en blanco no cuentan.</li>
-        <li><b>Estándar lógico:</b> cuenta 1 por cada instrucción que termina en punto y coma y 1 por cada encabezado de clase, de método, de <code>if</code> o de <code>for</code>. Los comentarios, las llaves solas y las líneas en blanco no cuentan.</li>
-      </ul>
 <pre class="code"><code>// Calcula cuánto queda del presupuesto de una categoría
 public class Presupuesto {
 
@@ -466,11 +473,11 @@ public class Presupuesto {
           <tr><td>Lógica</td><td class="num">50</td><td class="num">20</td><td class="num">10</td><td class="num">30</td><td class="num">50</td><td class="num">70</td><td class="num">90</td></tr>
         </table>
       </div>
-      <p>2. Andrés clasificó los componentes del segundo ciclo. Con la tabla anterior, completen las LOC de cada componente y su suma, que es el tamaño estimado X del segundo ciclo.</p>
+      <p>2. Andrés clasificó los componentes del segundo ciclo por tipo y por rango. Para hallar las LOC de cada componente, busquen en la tabla anterior la fila de su tipo y la columna de su rango. El primero está resuelto como ejemplo: el modelo de la meta de ahorro es de tipo datos y rango mediano; en la fila de datos y la columna mediano están sus 45 LOC. Completen los demás y la suma, que es el tamaño estimado X del segundo ciclo.</p>
       <div class="table-wrap">
         <table>
           <tr><th>Componente</th><th>Tipo</th><th>Rango</th><th class="num">LOC</th></tr>
-          <tr><td>Modelo de la meta de ahorro</td><td>Datos</td><td>Mediano</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NTQ6N3BzdA==" aria-label="LOC del modelo de la meta de ahorro"></td></tr>
+          <tr><td>Modelo de la meta de ahorro</td><td>Datos</td><td>Mediano</td><td class="num">45</td></tr>
           <tr><td>Cálculo del avance de la meta</td><td>Cálculos</td><td>Mediano</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDY6N3BzdA==" aria-label="LOC del cálculo del avance de la meta"></td></tr>
           <tr><td>Pantalla de metas</td><td>Entrada y salida</td><td>Grande</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NTAxOjdwc3Q=" aria-label="LOC de la pantalla de metas"></td></tr>
           <tr><td>Reglas de las alertas de gasto</td><td>Lógica</td><td>Grande</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDc6N3BzdA==" aria-label="LOC de las reglas de las alertas de gasto"></td></tr>
@@ -561,6 +568,23 @@ public class Presupuesto {
     <p class="formula"><em>Horas</em> = tamaño corregido Y ÷ productividad (LOC por hora)</p>
     <p>Con las horas disponibles por semana y el orden en que se deben completar las tareas, se agregan semanas a la agenda una a una hasta cubrir el total. Con esa agenda se calcula el PV (<i>planned value</i>, <i>valor planeado</i>) de cada semana, como en el encuentro pasado:</p>
     <p class="formula"><em>Valor planeado semanal</em> = horas planeadas de la semana ÷ horas totales × 100</p>
+    <p>La productividad sale de los proyectos anteriores: el tamaño real dividido entre las horas reales. Un proyecto de 450 LOC que tomó 75 horas tuvo una productividad de 450 ÷ 75 = 6 LOC por hora. El equipo usa el promedio de sus proyectos.</p>
+    <p><b>Ejemplo.</b> Cuando el equipo planeó la Agenda de citas, su tamaño corregido era 480 LOC, su productividad 6 LOC por hora y tenía 24 horas disponibles por semana, salvo la semana 2, que tenía 16 por un festivo. La estimación se hizo en tres pasos:</p>
+    <ul>
+      <li><b>Horas del proyecto:</b> 480 ÷ 6 = 80 horas.</li>
+      <li><b>Agenda semana a semana:</b> cada semana recibe sus horas disponibles, o las que faltan si son menos, hasta completar las 80.</li>
+      <li><b>Valor planeado:</b> las horas de cada semana ÷ 80 × 100. La entrega es la semana en que el valor planeado acumulado llega a 100.</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Semana</th><th class="num">Horas disponibles</th><th class="num">Horas planeadas</th><th class="num">Horas acumuladas</th><th class="num">Valor planeado semanal</th><th class="num">Valor planeado acumulado</th></tr>
+        <tr><td>1</td><td class="num">24</td><td class="num">24</td><td class="num">24</td><td class="num">24 ÷ 80 × 100 = 30</td><td class="num">30</td></tr>
+        <tr><td>2</td><td class="num">16</td><td class="num">16</td><td class="num">40</td><td class="num">16 ÷ 80 × 100 = 20</td><td class="num">50</td></tr>
+        <tr><td>3</td><td class="num">24</td><td class="num">24</td><td class="num">64</td><td class="num">24 ÷ 80 × 100 = 30</td><td class="num">80</td></tr>
+        <tr><td>4</td><td class="num">24</td><td class="num">16, las que faltan</td><td class="num">80</td><td class="num">16 ÷ 80 × 100 = 20</td><td class="num">100</td></tr>
+      </table>
+    </div>
+    <div class="note">La semana 2 tiene menos horas y la semana 4 usa solo las 16 que faltan. El valor planeado acumulado llega a 100 en la semana 4: esa es la semana de entrega.</div>
     <div class="turn">
       <h3>Su turno</h3>
       <p>En los cuatro proyectos anteriores, el equipo produjo en promedio 6,25 LOC agregadas y modificadas por hora de trabajo, contando todas las fases. Para el segundo ciclo dispone de 28 horas por semana. Calculen las horas del segundo ciclo, completen la agenda e indiquen en qué semana termina.</p>
@@ -639,6 +663,9 @@ public class Presupuesto {
     <p class="eyebrow">Recordatorio</p>
     <h2>La respuesta para Catalina</h2>
     <p>La estimación le da a Catalina la base para decidir cuándo ofrecer las funciones nuevas. Una buena respuesta comienza con la fecha estimada, muestra de dónde sale y declara los supuestos que la sostienen: los proyectos usados en la estimación, la productividad del equipo y las horas disponibles por semana. Con los supuestos a la vista, Catalina sabe qué cambiaría la fecha.</p>
+    <p>Por ejemplo, este fue el mensaje de Laura al cliente de la Agenda de citas, con la estimación del ejemplo de la agenda:</p>
+    <p class="quote">"Doctor Ramírez: estimamos entregar la agenda de citas al cierre de la semana 4. Según los datos de nuestros proyectos anteriores, el trabajo suma 480 líneas de código y 80 horas. La estimación supone 24 horas de trabajo por semana y 16 en la semana del festivo. Si alguna semana el equipo dispone de menos horas, le informaremos la nueva fecha con anticipación."</p>
+    <p>El mensaje abre con la fecha, sigue con el tamaño y las horas que la sustentan, y cierra con los supuestos y lo que haría cambiar la fecha.</p>
     <div class="turn">
       <h3>Su turno</h3>
       <p>Copien este formato en su documento compartido y construyan la respuesta del equipo.</p>
