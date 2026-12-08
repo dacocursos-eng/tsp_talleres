@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Encuentro sincrónico · Escenario 7 · ¿Cuándo estará listo?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+
+:root{
+  --bg:#eef2f6;
+  --surface:#ffffff;
+  --surface-2:#f4f7fa;
+  --ink:#24303d;
+  --muted:#5b6878;
+  --line:#c9d7e4;
+  --accent:#236fa1;
+  --accent-ink:#ffffff;
+  --accent-soft:#e3eef7;
+  --slate:#475577;
+  --ok:#24804f;
+  --ok-soft:#e5f3ea;
+  --warn:#a3501c;
+  --warn-soft:#f8ece3;
+  --font-display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --step--1:0.9rem;
+  --step-0:1.06rem;
+  --step-1:1.25rem;
+  --step-2:1.6rem;
+  --step-3:2.15rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121a23; --surface:#1a2430; --surface-2:#212d3b; --ink:#e3e9f0; --muted:#a3b0bf;
+    --line:#33475c; --accent:#6aaee0; --accent-ink:#0c1620; --accent-soft:#1d3347; --slate:#b4c0d9;
+    --ok:#6cc595; --ok-soft:#173326; --warn:#e6a073; --warn-soft:#3a2518; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121a23; --surface:#1a2430; --surface-2:#212d3b; --ink:#e3e9f0; --muted:#a3b0bf;
+  --line:#33475c; --accent:#6aaee0; --accent-ink:#0c1620; --accent-soft:#1d3347; --slate:#b4c0d9;
+  --ok:#6cc595; --ok-soft:#173326; --warn:#e6a073; --warn-soft:#3a2518; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:var(--step-0); line-height:1.65;
+  display:flex; flex-direction:column;
+}
+.top{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg);
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:12px 8px;
+}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+.top-inner{max-width:62rem; margin:0 auto; display:flex; flex-direction:column; gap:8px}
+.top-row{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap}
+.course{font-size:var(--step--1); color:var(--muted); letter-spacing:.06em; text-transform:uppercase; font-weight:600}
+.section-name{font-size:var(--step--1); color:var(--accent); font-weight:700}
+.bar{height:6px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar span{display:block; height:100%; width:0; background:var(--accent); transition:width .3s ease}
+main{
+  flex:1; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:8px 24px;
+}
+.slide{
+  max-width:62rem; margin:0 auto; background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  padding:clamp(22px,4vw,44px); display:flex; flex-direction:column; gap:16px;
+}
+.slide[hidden]{display:none!important}
+.eyebrow{font-size:var(--step--1); letter-spacing:.08em; text-transform:uppercase; color:var(--slate); font-weight:700; margin:0}
+h1,h2,h3{font-family:var(--font-display); color:var(--ink); text-wrap:balance; margin:0; line-height:1.2}
+h1{font-size:var(--step-3); color:var(--accent)}
+h2{font-size:var(--step-2)}
+h3{font-size:var(--step-1); color:var(--slate)}
+p{margin:0; max-width:68ch}
+.lead{font-size:var(--step-1); color:var(--muted); max-width:52ch}
+ul{margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:8px; max-width:68ch}
+strong{color:var(--ink)}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:16px}
+.cols > *{min-width:0}
+.panel{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:16px 18px; display:flex; flex-direction:column; gap:8px}
+.cols.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){ .cols.four{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .cols.four{grid-template-columns:1fr} }
+.iana{display:grid; grid-template-columns:minmax(0,14rem) 1fr; gap:22px; align-items:center}
+.iana img{width:100%; border-radius:14px; border:1px solid var(--line); display:block}
+.iana-text{display:flex; flex-direction:column; gap:12px; min-width:0}
+@media (max-width:620px){ .iana{grid-template-columns:1fr} .iana img{max-width:14rem} }
+.panel h3{font-size:var(--step-0); font-family:var(--font-body); font-weight:700; color:var(--accent)}
+.formula{
+  font-family:var(--font-display); font-size:var(--step-1); background:var(--accent-soft); border-left:4px solid var(--accent);
+  padding:14px 18px; border-radius:6px; max-width:52ch;
+}
+.formula em{color:var(--accent); font-style:normal; font-weight:700}
+.compare{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:14px}
+.compare > div{border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; min-width:0}
+.yes{background:var(--ok-soft); border:1px solid var(--ok)}
+.no{background:var(--warn-soft); border:1px solid var(--warn)}
+.tag{font-size:var(--step--1); font-weight:700; letter-spacing:.04em; text-transform:uppercase}
+.yes .tag{color:var(--ok)} .no .tag{color:var(--warn)}
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:8px}
+table{border-collapse:collapse; width:100%; min-width:34rem; font-size:var(--step--1)}
+th{background:var(--slate); color:var(--surface); text-align:left; padding:8px 12px; font-weight:600}
+td{padding:9px 12px; border-top:1px solid var(--line); vertical-align:top}
+.story{border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.story div{display:grid; grid-template-columns:9.5rem 1fr; border-top:1px solid var(--line)}
+.story div:first-child{border-top:0}
+.story b{background:var(--surface-2); color:var(--slate); padding:9px 12px; font-size:var(--step--1)}
+.story span{padding:9px 12px; font-size:var(--step--1); min-width:0}
+@media (max-width:520px){ .story div{grid-template-columns:1fr} }
+.flow{display:flex; flex-direction:row; flex-wrap:wrap; gap:10px; align-items:stretch; list-style:none; padding:0; max-width:none}
+.flow li{flex:1 1 7rem; border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--surface-2); display:flex; flex-direction:column; gap:4px; position:relative}
+.flow li:not(:last-child)::after{content:"\2192"; position:absolute; right:-10px; top:50%; transform:translate(50%,-50%); color:var(--muted); font-weight:700; z-index:1}
+@media (max-width:640px){ .flow{flex-direction:column} .flow li{flex:none} .flow li:not(:last-child)::after{content:"\2193"; right:50%; top:auto; bottom:-10px; transform:translate(50%,50%)} }
+.flow li.here{border-color:var(--accent); background:var(--accent-soft)}
+.flow li small{color:var(--muted); line-height:1.4}
+.flow li b{font-family:var(--font-display); font-size:var(--step-0)}
+.flow .chip{align-self:flex-start; font-size:.75rem; font-weight:700; color:var(--accent-ink); background:var(--accent); padding:1px 8px; border-radius:99px; letter-spacing:.03em}
+.diagram{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:16px; overflow-x:auto}
+.diagram svg{display:block; min-width:30rem; width:100%; max-width:40rem; height:auto; margin:0 auto}
+.legend{display:flex; flex-wrap:wrap; gap:8px 20px; font-size:var(--step--1); color:var(--muted)}
+.people{display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:16px}
+.person{border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; gap:14px; align-items:flex-start; background:var(--surface-2)}
+.person > div{min-width:0; display:flex; flex-direction:column; gap:4px}
+.avatar{flex:none; width:52px; height:52px; border-radius:50%; display:grid; place-items:center; font-family:var(--font-display); font-weight:700; font-size:1.2rem; background:var(--accent); color:var(--accent-ink)}
+.avatar.alt{background:var(--slate); color:var(--surface)}
+.note{background:var(--accent-soft); border-radius:10px; padding:14px 18px; max-width:68ch}
+.player{border:1px solid var(--accent); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; background:var(--accent-soft)}
+.player h3{font-family:var(--font-body); font-size:var(--step-0); color:var(--accent)}
+.player audio{width:100%}
+.player .missing{font-size:var(--step--1); color:var(--muted)}
+.scenes{display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; max-width:none}
+.scenes li{border:1px solid var(--line); border-radius:99px; padding:4px 12px; font-size:var(--step--1); background:var(--surface)}
+.checks{list-style:none; padding:0}
+.checks li{display:flex; gap:10px}
+.checks li::before{content:""; flex:none; width:1.05em; height:1.05em; margin-top:.3em; border:2px solid var(--accent); border-radius:4px}
+button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.template{border:1px solid var(--line); border-radius:10px; background:#ffffff; color:#24303d; padding:18px 20px; max-height:24rem; overflow:auto; font-size:var(--step--1)}
+.template p{margin:0 0 8px}
+.template table{min-width:0; font-size:inherit}
+.template th{color:#24303d}
+.tracks{gap:6px}
+.track{display:grid; grid-template-columns:minmax(0,15rem) 1fr; gap:4px 14px; align-items:center; padding:6px 0; border-top:1px solid var(--line)}
+.track:first-child{border-top:0}
+.track span{font-weight:600; font-size:var(--step--1); color:var(--ink)}
+.track audio{width:100%; min-width:0}
+.track .missing{grid-column:2}
+@media (max-width:560px){ .track{grid-template-columns:1fr} .track .missing{grid-column:1} }
+.actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.status{font-size:var(--step--1); color:var(--ok)}
+.sign{display:flex; align-items:center; gap:12px; margin-top:6px}
+.sign .avatar{width:44px; height:44px; font-size:1rem}
+.sign small{display:block; color:var(--muted)}
+.sign b{color:var(--slate)}
+nav.controls{
+  position:sticky; bottom:0; z-index:5; background:var(--bg); border-top:1px solid var(--line);
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));
+}
+.controls-inner{max-width:62rem; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px}
+button{
+  font:inherit; font-weight:700; border-radius:10px; padding:10px 18px; cursor:pointer; border:2px solid var(--accent);
+  background:var(--surface); color:var(--accent);
+}
+a.button{display:inline-block; text-decoration:none; font-weight:700; border-radius:10px; padding:10px 18px; border:2px solid var(--accent)}
+a.button.primary, button.primary{background:var(--accent); color:var(--accent-ink)}
+button:disabled{opacity:.4; cursor:default}
+.dots{display:flex; flex-wrap:wrap; gap:6px; justify-content:center; flex:1; min-width:0}
+.dots button{width:12px; height:12px; padding:0; border-radius:50%; border:2px solid var(--line); background:var(--surface)}
+.dots button.on{background:var(--accent); border-color:var(--accent)}
+.dots button.done{border-color:var(--accent)}
+@media (max-width:560px){ .dots{display:none} button{padding:10px 14px} }
+@media (prefers-reduced-motion:reduce){ .bar span{transition:none} }
+</style>
+<style>
+.turn{border:1px solid var(--accent); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; background:var(--accent-soft)}
+.turn h3{font-family:var(--font-body); font-size:var(--step-0); color:var(--accent)}
+.turn ol{margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:8px; max-width:68ch}
+.challenge{border:1px solid var(--warn); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; background:var(--warn-soft)}
+.challenge h3{font-family:var(--font-body); font-size:var(--step-0); color:var(--warn)}
+.quote{font-family:var(--font-display); font-size:var(--step-1); border-left:4px solid var(--slate); padding:6px 18px; max-width:52ch}
+td.num, th.num{text-align:right; white-space:nowrap}
+td.blank{background:var(--warn-soft); color:var(--warn); font-weight:700; text-align:center}
+tr.total td{font-weight:700; background:var(--surface-2)}
+.stat{display:flex; flex-direction:column; gap:2px}
+.stat b{font-family:var(--font-display); font-size:var(--step-2); color:var(--accent); line-height:1.1}
+.stat small{color:var(--muted)}
+.people.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:620px){ .people.two{grid-template-columns:1fr} }
+.template th{background:#e3eef7; color:#24303d}
+.template td{border-top:1px solid #c9d7e4}
+input.cell{font:inherit; font-size:16px; width:5.5rem; min-height:40px; padding:6px 8px; text-align:right; border:2px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink)}
+input.cell:focus-visible{outline:3px solid var(--accent); outline-offset:1px}
+input.cell.wrong{border-color:#c62828; background:#fdecea; color:#8e1b1b}
+.check-msg{border:1px solid #c62828; background:#fdecea; color:#8e1b1b; border-radius:8px; padding:10px 14px; font-weight:600}
+</style>
+<style>
+.ov{text-decoration:overline}
+code{font-family:Consolas,"Courier New",monospace; font-size:.95em}
+pre.code{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px 16px; overflow-x:auto; font-size:var(--step--1); line-height:1.5}
+pre.code code{font-size:inherit}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.lab{display:grid; grid-template-columns:minmax(0,28rem) minmax(0,1fr); gap:16px; align-items:start}
+@media (max-width:860px){ .lab{grid-template-columns:1fr} }
+.lab-data, .lab-chart{display:flex; flex-direction:column; gap:10px; min-width:0}
+table.edit{min-width:0}
+table.edit td{padding:6px 8px; vertical-align:middle}
+input.dato{font:inherit; font-size:16px; min-height:40px; padding:6px 8px; border:2px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink); width:100%; min-width:0}
+input.dato.n{text-align:right; width:4.8rem}
+table.edit td:first-child input.dato{min-width:9.5rem}
+input.dato:focus-visible{outline:3px solid var(--accent); outline-offset:1px}
+table.edit button{padding:6px 10px; font-size:var(--step--1)}
+.lab-x{display:flex; align-items:center; gap:10px; font-weight:600}
+.lab-x input.dato{width:6.5rem; text-align:right}
+.lab-chart .diagram svg{min-width:22rem; max-width:none}
+.key{display:inline-block; width:22px; height:0; border-top:3px solid; vertical-align:middle; margin-right:6px}
+.key.pt{width:11px; height:11px; border:0; border-radius:50%; background:var(--slate)}
+.key.est{width:11px; height:11px; border:0; border-radius:50%; background:var(--warn)}
+.key.reg{border-color:var(--accent)}
+.key.ref{border-top-style:dashed; border-color:var(--muted)}
+#labSvg .grid{stroke:var(--line); stroke-width:1}
+#labSvg .axis{stroke:var(--muted); stroke-width:1.5}
+#labSvg text{fill:var(--muted); font-family:var(--font-body); font-size:13px}
+#labSvg text.ttl{fill:var(--ink); font-weight:600}
+#labSvg .reg{stroke:var(--accent); stroke-width:3}
+#labSvg .ref{stroke:var(--muted); stroke-width:2; stroke-dasharray:6 5}
+#labSvg .pt{fill:var(--slate); stroke:var(--surface); stroke-width:2}
+#labSvg .est{fill:var(--warn); stroke:var(--surface); stroke-width:2}
+#labSvg .guide{stroke:var(--warn); stroke-width:1.5; stroke-dasharray:4 4}
+#labSvg text.estl{fill:var(--warn); font-weight:700}
+#labMsg{max-width:none}
+</style>
+</head><body>
+<header class="top">
+  <div class="top-inner">
+    <div class="top-row">
+      <span class="course">Desarrollo de Software en Equipo · Encuentro sincrónico</span>
+      <span class="section-name" id="sectionName">Bienvenida</span>
+    </div>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  </div>
+</header>
+
+<main id="slides">
+
+  <section class="slide" data-id="bienvenida" data-section="Bienvenida">
+    <p class="eyebrow">Escenario 7 · Recopilación de datos y estimaciones de tiempo en proyectos de software</p>
+    <h1>¿Cuándo estará listo?</h1>
+    <p class="lead">La estimación del tamaño y la agenda de un proyecto TSP con el método PROBE.</p>
+    <p>Apreciados estudiantes:</p>
+    <p>En este encuentro van a practicar una tarea central del lanzamiento de un proyecto TSP: estimar cuánto código va a construir el equipo y cuánto tiempo le va a tomar, a partir de los datos de proyectos anteriores. Para eso retomamos el caso de la plataforma de finanzas personales del encuentro pasado, que ahora se prepara para su segundo ciclo.</p>
+    <p>A medida que avancemos les presento la información del caso, repasamos el concepto que necesitan y luego ustedes cuentan, calculan o redactan. Al final, cada grupo construye la respuesta del equipo a la clienta, con el tamaño estimado y la agenda del segundo ciclo, y la compartimos.</p>
+    <div class="note">Para el encuentro van a necesitar una calculadora o una hoja de cálculo y un documento compartido con su grupo.</div>
+  </section>
+
+  <section class="slide" data-id="caso" data-section="El caso">
+    <p class="eyebrow">El caso</p>
+    <h2>El segundo ciclo de la plataforma</h2>
+    <p>El equipo cerró el primer ciclo con el módulo de cuentas, movimientos y presupuesto. Catalina quedó satisfecha y ahora quiere tres funciones nuevas para sus clientes:</p>
+    <div class="cols">
+      <div class="panel"><h3>Metas de ahorro</h3><p>Cada cliente define una meta, el monto y la fecha, y la plataforma le muestra cuánto ha avanzado.</p></div>
+      <div class="panel"><h3>Alertas de gasto</h3><p>La plataforma avisa cuando el gasto de una categoría se acerca al límite del presupuesto.</p></div>
+      <div class="panel"><h3>Reporte mensual</h3><p>Un resumen del mes con los ingresos, los gastos por categoría y el avance de las metas.</p></div>
+    </div>
+    <div class="people two">
+      <div class="person">
+        <span class="avatar">C</span>
+        <div><h3>Catalina</h3><p>Asesora en finanzas personales y cliente del proyecto. Necesita saber cuándo puede ofrecer las nuevas funciones a sus clientes.</p></div>
+      </div>
+      <div class="person">
+        <span class="avatar alt">L</span>
+        <div><h3>Laura</h3><p>Líder de equipo. Presenta a Catalina el plan del segundo ciclo y la fecha de entrega.</p></div>
+      </div>
+      <div class="person">
+        <span class="avatar alt">A</span>
+        <div><h3>Andrés</h3><p>Gerente de planificación. Reúne los datos históricos del equipo y conduce la estimación del tamaño y de la agenda.</p></div>
+      </div>
+      <div class="person">
+        <span class="avatar alt">S</span>
+        <div><h3>Sofía y Mateo</h3><p>Gerente de calidad y gerente de implementación. Aportan los datos de tamaño y de tiempo que registraron en el primer ciclo.</p></div>
+      </div>
+    </div>
+    <p>El equipo está en la reunión de relanzamiento. Ustedes van a acompañar a Andrés a estimar el tamaño y la agenda del segundo ciclo y a Laura a preparar la respuesta para Catalina.</p>
+  </section>
+
+  <section class="slide" data-id="pregunta" data-section="La pregunta de Catalina">
+    <p class="eyebrow">La pregunta de Catalina</p>
+    <h2>¿Cuánto tiempo toman las funciones nuevas?</h2>
+    <p>Catalina abre la reunión con una propuesta:</p>
+    <p class="quote">"Las tres funciones son más pequeñas que todo el primer ciclo. ¿Me las pueden entregar en dos semanas?"</p>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>Sin hacer cálculos, ¿cuántas semanas creen que le tomará al equipo el segundo ciclo? Acuerden una cifra con su grupo, anótenla con su razón y respondan si las dos semanas que propone Catalina son viables. Al final del encuentro volvemos a ella.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-id="datos" data-section="Recordatorio">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>Datos de buena calidad</h2>
+    <p>Para estimar, el equipo necesita datos de su propio desempeño. Lo ideal es recopilarlos en tiempo real, a medida que avanza el proyecto, y guardarlos para los proyectos siguientes y para los relanzamientos del mismo proyecto. Contar con algunos datos, aunque sean imperfectos, permite estimar mejor que no tener ninguno, salvo cuando se sabe que están completamente errados.</p>
+    <div class="cols">
+      <div class="panel"><h3>El historial</h3><p>Con los datos de al menos tres proyectos similares, el equipo puede producir estimaciones relativamente acertadas. Cada estimación nueva, aunque falle, aporta datos para calcular mejores valores.</p></div>
+      <div class="panel"><h3>Las herramientas</h3><p>Contar las líneas de código (LOC) a mano toma mucho tiempo y produce errores. Existen herramientas libres que las cuentan de forma automática y con el mismo método cada vez.</p></div>
+      <div class="panel"><h3>Los componentes</h3><p>La estimación es más acertada cuando se suma el tamaño de cada componente del producto que cuando se estima el producto como una sola unidad.</p></div>
+    </div>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>Andrés revisa lo que el equipo registró en el primer ciclo:</p>
+      <ul>
+        <li>Las horas de cada tarea, que cada integrante registró en la herramienta del equipo al terminar su jornada.</li>
+        <li>El tamaño final del producto, que Sofía contó con una herramienta de conteo de LOC.</li>
+        <li>El tamaño estimado en el lanzamiento, registrado como un total del producto, sin el detalle por componente.</li>
+        <li>Las horas de Mateo de las semanas 3 y 4, que anotó de memoria al cierre del ciclo.</li>
+        <li>El tamaño estimado y el tamaño real de tres proyectos anteriores del equipo.</li>
+      </ul>
+      <ol>
+        <li>¿Cuáles de estos datos le sirven a Andrés para estimar el segundo ciclo y por qué?</li>
+        <li>¿Cuáles tienen problemas de calidad y qué tan confiables son?</li>
+        <li>¿Qué debería registrar el equipo desde hoy para que la próxima estimación sea mejor?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide" data-id="medidas" data-section="Recordatorio">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>Medidas físicas y medidas lógicas</h2>
+    <p>Las LOC son una de las medidas de tamaño más usadas en software porque reflejan el esfuerzo invertido en el producto. Para TSP cualquier medida sirve siempre que el equipo la aplique de forma consistente. Las medidas de tamaño se agrupan en dos categorías:</p>
+    <div class="cols">
+      <div class="panel"><h3>Medidas físicas</h3><p>Dan el mismo resultado sin importar quién cuente, siempre que se use el mismo método. Las LOC en bruto de un archivo son una medida física.</p></div>
+      <div class="panel"><h3>Medidas lógicas</h3><p>Agrupan entidades físicas según un estándar de conteo propio del lenguaje, que busca contar las líneas ejecutables. En C, por ejemplo, contar las líneas que terminan en punto y coma es una medida lógica.</p></div>
+    </div>
+    <p>Las medidas lógicas dependen del lenguaje: una aplicación con JavaScript en los controladores y PHP en el modelo requiere dos estándares de conteo. Además, el número de LOC depende de quién programa: una persona con experiencia resuelve un problema con menos líneas que una principiante.</p>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>Este es un fragmento del primer ciclo, escrito por Mateo. Cuenten su tamaño con los dos estándares del equipo:</p>
+      <ul>
+        <li><b>Estándar físico:</b> cuenta todas las líneas que tienen texto, incluidos los comentarios y las llaves. Las líneas en blanco no cuentan.</li>
+        <li><b>Estándar lógico:</b> cuenta 1 por cada instrucción que termina en punto y coma y 1 por cada encabezado de clase, de método, de <code>if</code> o de <code>for</code>. Los comentarios, las llaves solas y las líneas en blanco no cuentan.</li>
+      </ul>
+<pre class="code"><code>// Calcula cuánto queda del presupuesto de una categoría
+public class Presupuesto {
+
+    private double limite;
+    private String categoria;
+
+    public double saldoDisponible(List&lt;Movimiento&gt; movimientos) {
+        double gastado = 0;
+        for (Movimiento m : movimientos) {
+            if (m.getCategoria().equals(categoria)) {
+                gastado += m.getValor();
+            }
+        }
+        // El saldo disponible nunca es negativo
+        if (gastado &gt; limite) {
+            return 0;
+        }
+        return limite - gastado;
+    }
+}</code></pre>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Medida</th><th class="num">LOC</th></tr>
+          <tr><td>Tamaño físico</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="ODE6N3BzdA==" aria-label="Tamaño físico del fragmento"></td></tr>
+          <tr><td>Tamaño lógico</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MTE6N3BzdA==" aria-label="Tamaño lógico del fragmento"></td></tr>
+        </table>
+      </div>
+      <p>Si Mateo hubiera escrito cada llave de apertura en una línea aparte, ¿cuál de las dos medidas cambiaría?</p>
+      <p class="check-msg" role="alert" hidden>Revisen los valores marcados en rojo. Recorran el fragmento línea por línea y apliquen cada estándar tal como está escrito.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-id="tipos" data-section="Recordatorio">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>Las medidas del tamaño de un producto</h2>
+    <p>Para medir el tamaño de un proyecto se recopilan varios datos, cada uno con un propósito:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Medida</th><th>Qué cuenta</th></tr>
+        <tr><td>Base</td><td>Las LOC del producto antes de modificarlo, el código con el que se comienza. Se usa en los relanzamientos y en las versiones nuevas.</td></tr>
+        <tr><td>Agregado</td><td>Las LOC nuevas que se agregan al producto.</td></tr>
+        <tr><td>Modificado</td><td>Las LOC del código original que se modifican, normalmente para corregir errores.</td></tr>
+        <tr><td>Agregado y modificado</td><td>La suma de las dos anteriores. Es la medida que se estima para el crecimiento del producto en una fase.</td></tr>
+        <tr><td>Borrado</td><td>Las LOC del código original que se eliminan.</td></tr>
+        <tr><td>Reutilizado</td><td>Las LOC que provienen de librerías reutilizables y se incorporan sin modificarlas.</td></tr>
+        <tr><td>Reutilizable nuevo</td><td>Las LOC que se agregan a las librerías reutilizables. Ya están incluidas en el agregado.</td></tr>
+        <tr><td>Total</td><td>Todas las LOC del producto, independiente de su origen.</td></tr>
+      </table>
+    </div>
+    <p>El tamaño total se calcula a partir del tamaño base. Las líneas modificadas ya están en la base, por eso no se suman de nuevo:</p>
+    <p class="formula"><em>Total</em> = base − borrado + agregado + reutilizado</p>
+    <p>Así quedó el registro de tamaño del primer ciclo. El equipo partió de una plantilla de la empresa con el ingreso de usuarios y la estructura MVC, y reutilizó una librería de validación de formularios:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Medida</th><th class="num">LOC</th></tr>
+        <tr><td>Base (plantilla de la empresa)</td><td class="num">600</td></tr>
+        <tr><td>Borrado</td><td class="num">40</td></tr>
+        <tr><td>Modificado</td><td class="num">90</td></tr>
+        <tr><td>Agregado</td><td class="num">1.170</td></tr>
+        <tr><td>Reutilizado (librería de validación)</td><td class="num">250</td></tr>
+        <tr class="total"><td>Agregado y modificado</td><td class="num">1.170 + 90 = 1.260</td></tr>
+        <tr class="total"><td>Total</td><td class="num">600 − 40 + 1.170 + 250 = 1.980</td></tr>
+      </table>
+    </div>
+    <div class="note">Las 1.260 LOC agregadas y modificadas son el tamaño real del primer ciclo, el dato que Andrés usará en la estimación. Las 1.980 LOC del total son el tamaño base del segundo ciclo.</div>
+  </section>
+
+  <section class="slide" data-id="probe" data-section="Recordatorio">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>PROBE: el tamaño de cada componente</h2>
+    <p>TSP estima el tamaño con el método PROBE (<i>PROxy Based Estimation</i>, <i>estimación basada en proxies</i>). Funciona como el cálculo de un arquitecto: si sabe qué tipo de cuarto es y si es pequeño, mediano o grande, estima su área con lo que conoce de casas anteriores, y la suma de los cuartos da el área de la casa. PROBE clasifica cada componente del producto en uno de cinco rangos de tamaño y en un tipo:</p>
+    <div class="cols">
+      <div class="panel"><h3>Rangos de tamaño</h3><p>Muy pequeño, pequeño, mediano, grande y muy grande.</p></div>
+      <div class="panel"><h3>Tipos de componente</h3><p>Lógica y control de flujo, entrada y salida, texto, cálculos, datos y preparación.</p></div>
+    </div>
+    <p>Las LOC de cada rango salen de los datos históricos de cada tipo, con una distribución normal: la media corresponde al rango mediano, una desviación estándar por encima al grande y dos al muy grande. Lo mismo hacia abajo para el pequeño y el muy pequeño.</p>
+    <p>Por ejemplo, en los componentes de cálculos del equipo la media es 60 LOC y la desviación estándar es 20 LOC: muy pequeño 60 − 2 × 20 = 20, pequeño 60 − 20 = 40, mediano 60, grande 60 + 20 = 80 y muy grande 60 + 2 × 20 = 100.</p>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>1. En los componentes de entrada y salida del equipo, la media es 80 LOC y la desviación estándar es 25 LOC. Completen esa fila de la tabla.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Tipo</th><th class="num">Media</th><th class="num">Desviación</th><th class="num">Muy pequeño</th><th class="num">Pequeño</th><th class="num">Mediano</th><th class="num">Grande</th><th class="num">Muy grande</th></tr>
+          <tr><td>Cálculos</td><td class="num">60</td><td class="num">20</td><td class="num">20</td><td class="num">40</td><td class="num">60</td><td class="num">80</td><td class="num">100</td></tr>
+          <tr><td>Datos</td><td class="num">45</td><td class="num">15</td><td class="num">15</td><td class="num">30</td><td class="num">45</td><td class="num">60</td><td class="num">75</td></tr>
+          <tr><td>Entrada y salida</td><td class="num">80</td><td class="num">25</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDM6N3BzdA==" aria-label="Entrada y salida, muy pequeño"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NTU6N3BzdA==" aria-label="Entrada y salida, pequeño"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDg6N3BzdA==" aria-label="Entrada y salida, mediano"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NTAxOjdwc3Q=" aria-label="Entrada y salida, grande"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDMxOjdwc3Q=" aria-label="Entrada y salida, muy grande"></td></tr>
+          <tr><td>Lógica</td><td class="num">50</td><td class="num">20</td><td class="num">10</td><td class="num">30</td><td class="num">50</td><td class="num">70</td><td class="num">90</td></tr>
+        </table>
+      </div>
+      <p>2. Andrés clasificó los componentes del segundo ciclo. Con la tabla anterior, completen las LOC de cada componente y su suma, que es el tamaño estimado X del segundo ciclo.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Componente</th><th>Tipo</th><th>Rango</th><th class="num">LOC</th></tr>
+          <tr><td>Modelo de la meta de ahorro</td><td>Datos</td><td>Mediano</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NTQ6N3BzdA==" aria-label="LOC del modelo de la meta de ahorro"></td></tr>
+          <tr><td>Cálculo del avance de la meta</td><td>Cálculos</td><td>Mediano</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDY6N3BzdA==" aria-label="LOC del cálculo del avance de la meta"></td></tr>
+          <tr><td>Pantalla de metas</td><td>Entrada y salida</td><td>Grande</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NTAxOjdwc3Q=" aria-label="LOC de la pantalla de metas"></td></tr>
+          <tr><td>Reglas de las alertas de gasto</td><td>Lógica</td><td>Grande</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDc6N3BzdA==" aria-label="LOC de las reglas de las alertas de gasto"></td></tr>
+          <tr><td>Envío de las alertas</td><td>Entrada y salida</td><td>Mediano</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDg6N3BzdA==" aria-label="LOC del envío de las alertas"></td></tr>
+          <tr><td>Consulta de movimientos del mes</td><td>Datos</td><td>Pequeño</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDM6N3BzdA==" aria-label="LOC de la consulta de movimientos del mes"></td></tr>
+          <tr><td>Cálculo de los totales del reporte</td><td>Cálculos</td><td>Grande</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDg6N3BzdA==" aria-label="LOC del cálculo de los totales del reporte"></td></tr>
+          <tr><td>Vista del reporte mensual</td><td>Entrada y salida</td><td>Mediano</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDg6N3BzdA==" aria-label="LOC de la vista del reporte mensual"></td></tr>
+          <tr class="total"><td>Tamaño estimado X</td><td></td><td></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDU1Ojdwc3Q=" aria-label="Tamaño estimado X"></td></tr>
+        </table>
+      </div>
+      <p class="check-msg" role="alert" hidden>Revisen los valores marcados en rojo. Recuerden cuántas desviaciones estándar separan cada rango de la media y busquen cada componente en la fila de su tipo.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-id="regresion" data-section="Recordatorio">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>La regresión lineal</h2>
+    <p>La suma de los componentes es la estimación inicial X. Para cada estimación existe un tamaño real Y, que el equipo conoce cuando termina el proyecto. Con las parejas de tamaño estimado y tamaño real de al menos tres proyectos anteriores, la regresión lineal corrige la estimación nueva según la forma en que el equipo suele estimar:</p>
+    <p class="formula"><em>Y</em> = A × X + B</p>
+    <div class="cols">
+      <div class="panel"><h3>El parámetro A</h3><p class="formula">A = (Σ x<sub>i</sub> y<sub>i</sub> − n · <span class="ov">x</span> · <span class="ov">y</span>) ÷ (Σ x<sub>i</sub><sup>2</sup> − n · <span class="ov">x</span><sup>2</sup>)</p><p>Es la inclinación de la recta: cuántas LOC reales corresponden, en promedio, a cada LOC estimada.</p></div>
+      <div class="panel"><h3>El parámetro B</h3><p class="formula">B = <span class="ov">y</span> − A · <span class="ov">x</span></p><p>Es el punto donde la recta corta el eje vertical.</p></div>
+    </div>
+    <p>En las fórmulas, x<sub>i</sub> y y<sub>i</sub> son el tamaño estimado y el tamaño real de cada proyecto anterior, n es el número de proyectos, y <span class="ov">x</span> y <span class="ov">y</span> son los promedios. El resultado Y es el tamaño que el equipo usa en todos sus planes. En un relanzamiento, X y Y corresponden a las LOC agregadas y modificadas. La lectura recomienda hacer este proceso también por componente para obtener una mejor estimación.</p>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>Estos son los tamaños agregados y modificados de los cuatro proyectos anteriores del equipo. Completen la tabla y calculen A, B y el tamaño corregido Y del segundo ciclo, con X = 550.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Proyecto</th><th class="num">x (estimado)</th><th class="num">y (real)</th><th class="num">x · y</th><th class="num">x<sup>2</sup></th></tr>
+          <tr><td>Encuestas en línea</td><td class="num">300</td><td class="num">430</td><td class="num">129.000</td><td class="num">90.000</td></tr>
+          <tr><td>Agenda de citas</td><td class="num">400</td><td class="num">500</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDAyOjdwc3Q=" aria-label="x por y de Agenda de citas"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDYxOjdwc3Q=" aria-label="x al cuadrado de Agenda de citas"></td></tr>
+          <tr><td>Inventario de una tienda</td><td class="num">700</td><td class="num">850</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwNTk1Ojdwc3Q=" aria-label="x por y de Inventario de una tienda"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDk0Ojdwc3Q=" aria-label="x al cuadrado de Inventario de una tienda"></td></tr>
+          <tr><td>Mi plata en orden, primer ciclo</td><td class="num">1.000</td><td class="num">1.260</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDYyMTo3cHN0" aria-label="x por y del primer ciclo"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDAwMTo3cHN0" aria-label="x al cuadrado del primer ciclo"></td></tr>
+          <tr class="total"><td>Suma</td><td class="num">2.400</td><td class="num">3.040</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwNDgxMjo3cHN0" aria-label="Suma de x por y"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAwMDQ3MTo3cHN0" aria-label="Suma de x al cuadrado"></td></tr>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Resultado</th><th class="num">Valor</th></tr>
+          <tr><td>Promedio de x</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDA2Ojdwc3Q=" aria-label="Promedio de x"></td></tr>
+          <tr><td>Promedio de y</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDY3Ojdwc3Q=" aria-label="Promedio de y"></td></tr>
+          <tr><td>A</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="Mi4xOjdwc3Q=" aria-label="Parámetro A"></td></tr>
+          <tr><td>B</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDQ6N3BzdA==" aria-label="Parámetro B"></td></tr>
+          <tr><td>Tamaño corregido Y del segundo ciclo</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDA3Ojdwc3Q=" aria-label="Tamaño corregido Y"></td></tr>
+        </table>
+      </div>
+      <p class="check-msg" role="alert" hidden>Revisen los valores marcados en rojo. Verifiquen los productos de cada fila y reemplacen las sumas y los promedios en las fórmulas de A y de B.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-id="grafica" data-section="La gráfica de PROBE">
+    <p class="eyebrow">La gráfica de PROBE</p>
+    <h2>La regresión con sus datos</h2>
+    <p>La gráfica muestra los proyectos anteriores, la recta Y = A × X + B que resulta de la regresión y la estimación del segundo ciclo. La línea punteada Y = X marca dónde quedaría un proyecto con un tamaño real igual al estimado. Cuando cambian un dato, la recta, los parámetros y la estimación se recalculan.</p>
+    <div class="lab">
+      <div class="lab-data">
+        <div class="table-wrap">
+          <table class="edit" id="labTable">
+            <thead><tr><th>Proyecto</th><th class="num">x (estimado)</th><th class="num">y (real)</th><th><span class="sr">Quitar</span></th></tr></thead>
+            <tbody id="labRows"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button type="button" id="labAdd">Agregar proyecto</button>
+          <button type="button" id="labReset">Restablecer datos del caso</button>
+        </div>
+        <label class="lab-x">X del segundo ciclo <input class="dato" id="labX" type="text" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <div class="lab-chart">
+        <div class="diagram"><svg id="labSvg" viewBox="0 0 560 400" role="img" aria-labelledby="labTitle"><title id="labTitle">Gráfica de la regresión de PROBE</title></svg></div>
+        <div class="legend">
+          <span><i class="key pt"></i>Proyectos anteriores</span>
+          <span><i class="key reg"></i>Y = A × X + B</span>
+          <span><i class="key ref"></i>Y = X</span>
+          <span><i class="key est"></i>Segundo ciclo</span>
+        </div>
+      </div>
+    </div>
+    <div class="cols four" id="labStats" aria-live="polite">
+      <div class="panel stat"><small>A</small><b id="stA">–</b></div>
+      <div class="panel stat"><small>B</small><b id="stB">–</b></div>
+      <div class="panel stat"><small>Promedios de x y de y</small><b id="stM">–</b></div>
+      <div class="panel stat"><small>Tamaño corregido Y</small><b id="stY">–</b></div>
+    </div>
+    <p class="check-msg" id="labMsg" role="status" hidden></p>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <ol>
+        <li>Los cuatro proyectos quedan por encima de la línea Y = X. ¿Qué dice eso de la forma en que estima el equipo?</li>
+        <li>Cambien el tamaño real de Encuestas en línea de 430 a 700. ¿Qué pasa con A, con B y con el tamaño corregido del segundo ciclo? ¿Por qué un solo proyecto mueve tanto la recta?</li>
+        <li>Restablezcan los datos y quiten proyectos hasta dejar dos. ¿Qué muestra la gráfica y por qué la lectura pide al menos tres proyectos?</li>
+        <li>Si su equipo del curso registró el tamaño estimado y el tamaño real de sus entregas, escriban esos datos en la tabla y observen hacia dónde se inclina la recta.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide" data-id="agenda" data-section="Recordatorio">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>Del tamaño a la agenda</h2>
+    <p>El tamaño de un proyecto y el tiempo que requiere están correlacionados. Con el tamaño corregido Y y los datos históricos de productividad del equipo, se calculan las horas de trabajo. Si el historial muestra una relación entre las LOC y el tiempo, se puede aplicar de nuevo la regresión lineal para estimar las horas.</p>
+    <p class="formula"><em>Horas</em> = tamaño corregido Y ÷ productividad (LOC por hora)</p>
+    <p>Con las horas disponibles por semana y el orden en que se deben completar las tareas, se agregan semanas a la agenda una a una hasta cubrir el total. Con esa agenda se calcula el PV (<i>planned value</i>, <i>valor planeado</i>) de cada semana, como en el encuentro pasado:</p>
+    <p class="formula"><em>Valor planeado semanal</em> = horas planeadas de la semana ÷ horas totales × 100</p>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>En los cuatro proyectos anteriores, el equipo produjo en promedio 6,25 LOC agregadas y modificadas por hora de trabajo, contando todas las fases. Para el segundo ciclo dispone de 28 horas por semana. Calculen las horas del segundo ciclo, completen la agenda e indiquen en qué semana termina.</p>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Dato</th><th class="num">Valor</th></tr>
+          <tr><td>Horas del segundo ciclo</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MjExOjdwc3Q=" aria-label="Horas del segundo ciclo"></td></tr>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Semana</th><th class="num">Horas planeadas</th><th class="num">Horas acumuladas</th><th class="num">Valor planeado semanal</th><th class="num">Valor planeado acumulado</th></tr>
+          <tr><td>1</td><td class="num">28</td><td class="num">28</td><td class="num">25</td><td class="num">25</td></tr>
+          <tr><td>2</td><td class="num">28</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NjU6N3BzdA==" aria-label="Horas acumuladas de la semana 2"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NTI6N3BzdA==" aria-label="Valor planeado semanal de la semana 2"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDU6N3BzdA==" aria-label="Valor planeado acumulado de la semana 2"></td></tr>
+          <tr><td>3</td><td class="num">28</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NDg6N3BzdA==" aria-label="Horas acumuladas de la semana 3"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NTI6N3BzdA==" aria-label="Valor planeado semanal de la semana 3"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NTc6N3BzdA==" aria-label="Valor planeado acumulado de la semana 3"></td></tr>
+          <tr><td>4</td><td class="num">28</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MjExOjdwc3Q=" aria-label="Horas acumuladas de la semana 4"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NTI6N3BzdA==" aria-label="Valor planeado semanal de la semana 4"></td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="MDAxOjdwc3Q=" aria-label="Valor planeado acumulado de la semana 4"></td></tr>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Dato</th><th class="num">Valor</th></tr>
+          <tr><td>Semana en que termina el segundo ciclo</td><td class="num"><input class="cell" type="text" inputmode="decimal" autocomplete="off" data-k="NDo3cHN0" aria-label="Semana en que termina el segundo ciclo"></td></tr>
+        </table>
+      </div>
+      <p class="check-msg" role="alert" hidden>Revisen los valores marcados en rojo. Recuerden dividir el tamaño corregido entre la productividad y acumular las horas semana a semana.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-id="respuesta" data-section="La respuesta">
+    <p class="eyebrow">Recordatorio</p>
+    <h2>La respuesta para Catalina</h2>
+    <p>La estimación le da a Catalina la base para decidir cuándo ofrecer las funciones nuevas. Una buena respuesta comienza con la fecha estimada, muestra de dónde sale y declara los supuestos que la sostienen: los proyectos usados en la estimación, la productividad del equipo y las horas disponibles por semana. Con los supuestos a la vista, Catalina sabe qué cambiaría la fecha.</p>
+    <div class="turn">
+      <h3>Su turno</h3>
+      <p>Copien este formato en su documento compartido y construyan la respuesta del equipo.</p>
+      <div class="template" id="plantilla">
+        <p><b>Estimación del segundo ciclo · Mi plata en orden</b></p>
+        <p><b>Integrantes del grupo:</b></p>
+        <p><b>Componentes y tamaño estimado X</b></p>
+        <table>
+          <tr><th>Componente</th><th>Tipo</th><th>Rango</th><th>LOC</th></tr>
+          <tr><td>Modelo de la meta de ahorro</td><td>Datos</td><td>Mediano</td><td></td></tr>
+          <tr><td>Cálculo del avance de la meta</td><td>Cálculos</td><td>Mediano</td><td></td></tr>
+          <tr><td>Pantalla de metas</td><td>Entrada y salida</td><td>Grande</td><td></td></tr>
+          <tr><td>Reglas de las alertas de gasto</td><td>Lógica</td><td>Grande</td><td></td></tr>
+          <tr><td>Envío de las alertas</td><td>Entrada y salida</td><td>Mediano</td><td></td></tr>
+          <tr><td>Consulta de movimientos del mes</td><td>Datos</td><td>Pequeño</td><td></td></tr>
+          <tr><td>Cálculo de los totales del reporte</td><td>Cálculos</td><td>Grande</td><td></td></tr>
+          <tr><td>Vista del reporte mensual</td><td>Entrada y salida</td><td>Mediano</td><td></td></tr>
+          <tr><td>Tamaño estimado X</td><td></td><td></td><td></td></tr>
+        </table>
+        <p><b>Tamaño corregido Y:</b> valores de A y de B, y el tamaño que resulta.</p>
+        <p><b>Horas y agenda:</b> horas del segundo ciclo, horas y valor planeado por semana, y semana de entrega.</p>
+        <p><b>Supuestos:</b> los datos en los que se apoya la estimación y lo que cambiaría la fecha.</p>
+        <p><b>Mensaje para Catalina:</b> máximo cinco líneas que comienzan con la fecha estimada de entrega y responden a su propuesta de dos semanas.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="copyTemplate">Copiar el formato</button>
+        <span class="status" id="copyStatus" role="status"></span>
+      </div>
+    </div>
+    <div class="challenge">
+      <h3>Reto adicional</h3>
+      <p>Mateo avisa que en la semana 3 estará en una capacitación y el equipo dispondrá de 21 horas en lugar de 28. ¿Cómo queda la agenda, en qué semana termina el segundo ciclo y qué cambia en el mensaje para Catalina?</p>
+    </div>
+  </section>
+
+  <section class="slide" data-id="socializacion" data-section="Socialización">
+    <p class="eyebrow">Socialización</p>
+    <h2>Compartamos las estimaciones</h2>
+    <p>Dos grupos presentan su respuesta. Mientras escuchan, comparen con la de su grupo:</p>
+    <ul>
+      <li>¿Llegaron al mismo tamaño estimado X y al mismo tamaño corregido Y?</li>
+      <li>¿Llegaron a la misma agenda y a la misma semana de entrega?</li>
+      <li>¿Declararon los mismos supuestos?</li>
+      <li>¿El mensaje le da a Catalina la información que necesita para decidir?</li>
+    </ul>
+    <p>Para terminar, volvemos a la pregunta del comienzo: ¿qué tanto se acercó la estimación que hicieron sin cálculos a la que obtuvieron con PROBE, y qué le responden a Catalina sobre las dos semanas?</p>
+  </section>
+
+  <section class="slide" data-id="cierre" data-section="Cierre">
+    <p class="eyebrow">Cierre</p>
+    <h2>Para continuar</h2>
+    <p>Lo que construyeron hoy es la estimación que el equipo produce en cada lanzamiento o relanzamiento: el tamaño por componentes, la corrección con los datos históricos y la agenda con el valor planeado de cada semana. En el proyecto del curso, el tamaño estimado y el tamaño real de cada entrega, contados con una herramienta de conteo de LOC, forman el historial con el que su equipo podrá estimar con PROBE. Les recomiendo empezar a registrarlos desde la próxima entrega y guardar su respuesta de hoy como referencia.</p>
+    <p>Quedo atenta a sus preguntas.</p>
+    <div class="sign"><span class="avatar">DA</span><div><small>Saludos,</small><b>Diana Angélica</b></div></div>
+  </section>
+
+</main>
+
+<nav class="controls" aria-label="Navegación del encuentro">
+  <div class="controls-inner">
+    <button type="button" id="prev">Anterior</button>
+    <div class="dots" id="dots"></div>
+    <button type="button" class="primary" id="next">Siguiente</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var bar = document.getElementById('bar');
+  var dots = document.getElementById('dots');
+  var sectionName = document.getElementById('sectionName');
+  var current = 0;
+  var KEY = 'encuentro-tsp-e7-diapositiva';
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', s.querySelector('h1,h2').textContent);
+    b.addEventListener('click', function(){ go(i, true); });
+    dots.appendChild(b);
+  });
+
+  function go(i, focus){
+    if (i < 0 || i >= slides.length) return;
+    current = i;
+    slides.forEach(function(s, j){ s.hidden = j !== i; });
+    Array.prototype.forEach.call(dots.children, function(d, j){
+      d.classList.toggle('on', j === i);
+      d.classList.toggle('done', j < i);
+      if (j === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+    });
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    sectionName.textContent = slides[i].getAttribute('data-section');
+    var id = slides[i].getAttribute('data-id');
+    if (location.hash !== '#' + id) { try { history.replaceState(null, '', '#' + id); } catch(e){ location.hash = id; } }
+    store.set(KEY, id);
+    window.scrollTo(0, 0);
+    if (focus) { var h = slides[i].querySelector('h1,h2'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+  }
+  function indexOf(id){
+    for (var i = 0; i < slides.length; i++) if (slides[i].getAttribute('data-id') === id) return i;
+    return -1;
+  }
+
+  function parseNum(v){
+    v = (v || '').trim().replace(/\s/g,'');
+    if (v === '') return NaN;
+    if (v.indexOf(',') >= 0) v = v.replace(/\./g,'').replace(',', '.');
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g,'');
+    return Number(v);
+  }
+  function checkSlide(s){
+    var cells = s.querySelectorAll('input.cell');
+    if (!cells.length) return true;
+    var ok = true;
+    Array.prototype.forEach.call(cells, function(c){
+      var good = Math.abs(parseNum(c.value) - Number(atob(c.getAttribute('data-k')).split('').reverse().join('').slice(5))) < 0.01;
+      c.classList.toggle('wrong', !good);
+      c.setAttribute('aria-invalid', good ? 'false' : 'true');
+      if (!good) ok = false;
+    });
+    var msg = s.querySelector('.check-msg');
+    if (msg) msg.hidden = ok;
+    return ok;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input.cell'), function(c){
+    c.addEventListener('input', function(){ c.classList.remove('wrong'); c.removeAttribute('aria-invalid'); saveCells(); });
+  });
+  var CELLS_KEY = 'encuentro-tsp-e7-casillas';
+  function saveCells(){
+    var vals = Array.prototype.map.call(document.querySelectorAll('input.cell'), function(c){ return c.value; });
+    store.set(CELLS_KEY, JSON.stringify(vals));
+  }
+  (function restoreCells(){
+    var saved; try { saved = JSON.parse(store.get(CELLS_KEY) || '[]'); } catch(e){ saved = []; }
+    Array.prototype.forEach.call(document.querySelectorAll('input.cell'), function(c, i){
+      if (typeof saved[i] === 'string') c.value = saved[i];
+    });
+  })();
+
+  prev.addEventListener('click', function(){ go(current - 1, true); });
+  next.addEventListener('click', function(){ if (checkSlide(slides[current])) go(current + 1, true); });
+  document.addEventListener('keydown', function(e){
+    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+    if (e.key === 'ArrowRight' && checkSlide(slides[current])) go(current + 1, true);
+    if (e.key === 'ArrowLeft') go(current - 1, true);
+  });
+  window.addEventListener('hashchange', function(){
+    var i = indexOf(location.hash.slice(1));
+    if (i >= 0 && i !== current) go(i, false);
+  });
+
+  var start = indexOf(location.hash.slice(1));
+  if (start < 0) start = indexOf(store.get(KEY) || '');
+  go(start < 0 ? 0 : start, false);
+
+  var status = document.getElementById('copyStatus');
+  var tpl = document.getElementById('plantilla');
+  document.getElementById('copyTemplate').addEventListener('click', function(){
+    var html = tpl.innerHTML, text = tpl.innerText;
+    function done(){ status.textContent = 'Formato copiado. Péguenlo en su documento.'; }
+    function fallback(){
+      var r = document.createRange(); r.selectNodeContents(tpl);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+      if (ok) { sel.removeAllRanges(); done(); }
+      else { status.textContent = 'El formato quedó seleccionado; cópienlo con Ctrl+C o Cmd+C.'; }
+    }
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        var item = new ClipboardItem({
+          'text/html': new Blob([html], {type:'text/html'}),
+          'text/plain': new Blob([text], {type:'text/plain'})
+        });
+        navigator.clipboard.write([item]).then(done, fallback);
+      } else { fallback(); }
+    } catch(e){ fallback(); }
+  });
+
+  /* Gráfica de la regresión de PROBE */
+  var CASO = { rows: [
+    {p:'Encuestas en línea', x:'300', y:'430'},
+    {p:'Agenda de citas', x:'400', y:'500'},
+    {p:'Inventario de una tienda', x:'700', y:'850'},
+    {p:'Mi plata en orden, primer ciclo', x:'1000', y:'1260'}
+  ], x:'550' };
+  var LAB_KEY = 'encuentro-tsp-e7-grafica';
+  var lab;
+  try { lab = JSON.parse(store.get(LAB_KEY) || 'null'); } catch(e){ lab = null; }
+  if (!lab || !lab.rows) lab = JSON.parse(JSON.stringify(CASO));
+  var rowsEl = document.getElementById('labRows');
+  var xEl = document.getElementById('labX');
+  var svg = document.getElementById('labSvg');
+  var msg = document.getElementById('labMsg');
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function fmt(v, d){ return v.toLocaleString('es-CO', {maximumFractionDigits:d, minimumFractionDigits:0}); }
+  function saveLab(){ store.set(LAB_KEY, JSON.stringify(lab)); }
+  function input(cls, val, label, key, i){
+    var el = document.createElement('input');
+    el.className = cls; el.type = 'text'; el.autocomplete = 'off'; el.value = val;
+    el.setAttribute('aria-label', label);
+    if (cls.indexOf(' n') >= 0) el.inputMode = 'decimal';
+    el.addEventListener('input', function(){ lab.rows[i][key] = el.value; saveLab(); draw(); });
+    return el;
+  }
+  function renderRows(){
+    rowsEl.innerHTML = '';
+    lab.rows.forEach(function(r, i){
+      var tr = document.createElement('tr');
+      var names = r.p || ('Proyecto ' + (i + 1));
+      [['dato', r.p, 'Nombre del proyecto ' + (i + 1), 'p'], ['dato n', r.x, 'x estimado de ' + names, 'x'], ['dato n', r.y, 'y real de ' + names, 'y']].forEach(function(c){
+        var td = document.createElement('td');
+        if (c[0] !== 'dato') td.className = 'num';
+        td.appendChild(input(c[0], c[1], c[2], c[3], i));
+        tr.appendChild(td);
+      });
+      var td = document.createElement('td');
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = 'Quitar'; b.setAttribute('aria-label', 'Quitar ' + names);
+      b.addEventListener('click', function(){ lab.rows.splice(i, 1); saveLab(); renderRows(); draw(); });
+      td.appendChild(b); tr.appendChild(td);
+      rowsEl.appendChild(tr);
+    });
+    document.getElementById('labAdd').disabled = lab.rows.length >= 10;
+  }
+  function el(name, attrs, text){
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  }
+  function niceStep(max){
+    var steps = [10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000,20000,25000,50000,100000];
+    for (var i = 0; i < steps.length; i++) if (max / steps[i] <= 6) return steps[i];
+    return Math.ceil(max / 6);
+  }
+  function draw(){
+    var pts = [];
+    lab.rows.forEach(function(r){
+      var x = parseNum(r.x), y = parseNum(r.y);
+      if (isFinite(x) && isFinite(y) && x >= 0 && y >= 0) pts.push({x:x, y:y, p:r.p});
+    });
+    var xn = parseNum(xEl.value);
+    var n = pts.length, A = NaN, B = NaN, mx = NaN, my = NaN, yEst = NaN, note = '';
+    if (n >= 1) {
+      var sumX = 0, sumY = 0, sxy = 0, sxx = 0;
+      pts.forEach(function(q){ sumX += q.x; sumY += q.y; sxy += q.x * q.y; sxx += q.x * q.x; });
+      mx = sumX / n; my = sumY / n;
+      var den = sxx - n * mx * mx;
+      if (n >= 2 && Math.abs(den) > 1e-9) { A = (sxy - n * mx * my) / den; B = my - A * mx; }
+    }
+    if (n < 2) note = 'Con menos de dos proyectos no se puede trazar la recta. La lectura pide los datos de al menos tres proyectos.';
+    else if (!isFinite(A)) note = 'Todos los proyectos tienen el mismo tamaño estimado, por eso no se puede calcular A. Cambien alguno de los valores de x.';
+    else if (n < 3) note = 'Con dos proyectos, la recta pasa exactamente por los dos puntos, sea cual sea su tamaño real. La lectura pide los datos de al menos tres proyectos.';
+    if (!isFinite(xn) || xn < 0) { if (!note) note = 'Escriban un número en la X del segundo ciclo para ver su estimación.'; xn = NaN; }
+    if (isFinite(A) && isFinite(xn)) yEst = A * xn + B;
+    msg.textContent = note; msg.hidden = !note;
+
+    document.getElementById('stA').textContent = isFinite(A) ? fmt(A, 3) : '–';
+    document.getElementById('stB').textContent = isFinite(B) ? fmt(B, 1) : '–';
+    document.getElementById('stM').textContent = n ? fmt(mx, 1) + ' y ' + fmt(my, 1) : '–';
+    document.getElementById('stY').textContent = isFinite(yEst) ? fmt(Math.round(yEst), 0) + ' LOC' : '–';
+
+    while (svg.lastChild && svg.lastChild.nodeName !== 'title') svg.removeChild(svg.lastChild);
+    var L = 64, R = 540, T = 18, Bt = 340;
+    var maxV = 100;
+    pts.forEach(function(q){ maxV = Math.max(maxV, q.x, q.y); });
+    if (isFinite(xn)) maxV = Math.max(maxV, xn);
+    if (isFinite(yEst)) maxV = Math.max(maxV, yEst);
+    var step = niceStep(maxV * 1.08);
+    var top = Math.ceil(maxV * 1.08 / step) * step;
+    function sx(v){ return L + v / top * (R - L); }
+    function sy(v){ return Bt - v / top * (Bt - T); }
+    for (var t = 0; t <= top + 1e-9; t += step) {
+      el('line', {'class':'grid', x1:sx(t), x2:sx(t), y1:T, y2:Bt});
+      el('line', {'class':'grid', x1:L, x2:R, y1:sy(t), y2:sy(t)});
+      el('text', {x:sx(t), y:Bt + 18, 'text-anchor':'middle'}, fmt(t, 0));
+      el('text', {x:L - 8, y:sy(t) + 4, 'text-anchor':'end'}, fmt(t, 0));
+    }
+    el('line', {'class':'axis', x1:L, x2:R, y1:Bt, y2:Bt});
+    el('line', {'class':'axis', x1:L, x2:L, y1:T, y2:Bt});
+    el('text', {'class':'ttl', x:(L + R) / 2, y:Bt + 44, 'text-anchor':'middle'}, 'x · tamaño estimado (LOC)');
+    el('text', {'class':'ttl', x:16, y:(T + Bt) / 2, 'text-anchor':'middle', transform:'rotate(-90 16 ' + ((T + Bt) / 2) + ')'}, 'y · tamaño real (LOC)');
+    el('line', {'class':'ref', x1:sx(0), y1:sy(0), x2:sx(top), y2:sy(top)});
+    if (isFinite(A)) {
+      var x0 = 0, x1 = top;
+      var y0 = A * x0 + B, y1 = A * x1 + B;
+      function clipX(yv){ return (yv - B) / A; }
+      if (A !== 0) {
+        if (y0 < 0) { x0 = clipX(0); y0 = 0; } else if (y0 > top) { x0 = clipX(top); y0 = top; }
+        if (y1 > top) { x1 = clipX(top); y1 = top; } else if (y1 < 0) { x1 = clipX(0); y1 = 0; }
+      }
+      if (x1 > x0 || A === 0) el('line', {'class':'reg', x1:sx(x0), y1:sy(y0), x2:sx(x1), y2:sy(y1)});
+    }
+    pts.forEach(function(q){
+      var c = el('circle', {'class':'pt', cx:sx(q.x), cy:sy(q.y), r:7});
+      var tt = document.createElementNS(NS, 'title');
+      tt.textContent = (q.p || 'Proyecto') + ': x = ' + fmt(q.x, 2) + ', y = ' + fmt(q.y, 2);
+      c.appendChild(tt);
+    });
+    if (isFinite(yEst) && yEst >= 0) {
+      el('line', {'class':'guide', x1:sx(xn), y1:Bt, x2:sx(xn), y2:sy(yEst)});
+      el('line', {'class':'guide', x1:L, y1:sy(yEst), x2:sx(xn), y2:sy(yEst)});
+      el('circle', {'class':'est', cx:sx(xn), cy:sy(yEst), r:8});
+      var right = sx(xn) > (L + R) * 0.6;
+      var up = A < 0 || right;
+      el('text', {'class':'estl', x:sx(xn) + (right ? -12 : 12), y:sy(yEst) + (up ? -14 : 24), 'text-anchor': right ? 'end' : 'start'}, 'X = ' + fmt(xn, 1) + ' → Y = ' + fmt(Math.round(yEst), 0));
+    }
+  }
+  xEl.value = lab.x;
+  xEl.addEventListener('input', function(){ lab.x = xEl.value; saveLab(); draw(); });
+  document.getElementById('labAdd').addEventListener('click', function(){
+    lab.rows.push({p:'', x:'', y:''}); saveLab(); renderRows(); draw();
+    var ins = rowsEl.querySelectorAll('input'); if (ins.length) ins[ins.length - 3].focus();
+  });
+  document.getElementById('labReset').addEventListener('click', function(){
+    lab = JSON.parse(JSON.stringify(CASO)); xEl.value = lab.x; saveLab(); renderRows(); draw();
+  });
+  renderRows();
+  draw();
+})();
+</script>
+</body>
+</html>
